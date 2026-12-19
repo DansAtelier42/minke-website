@@ -51,6 +51,6 @@ https://acceptatie.minke-website.pages.dev
 De knop en het bord werken alleen op testadressen (`*.pages.dev`), nooit op minkeelisabrands.nl.
 
 Techniek: `src/js/feedback.js` (knop), `src/feedback.njk` (bord), `functions/api/` + `lib/feedback.js` (Cloudflare),
-`.github/workflows/feedback-claude.yml` (Claude; secret `ANTHROPIC_API_KEY`; bijlagen via `.github/scripts/bijlagen.py`),
+`.github/workflows/feedback-claude.yml` (Claude; secret `CLAUDE_CODE_OAUTH_TOKEN`, abonnement van Toon; bijlagen via `.github/scripts/bijlagen.py`),
 `.github/workflows/vangnet-live-zetten.yml` (elk uur: blijft een testronde half hangen, dan wordt hij afgemaakt).
 Instellingen in Cloudflare Pages (Production én Preview, als Secret): `GITHUB_TOKEN` en `FEEDBACK_CODE`; optioneel `PRODUCTIE_URL`.

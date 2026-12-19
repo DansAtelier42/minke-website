@@ -5,7 +5,8 @@ name: '💬 Feedback naar Claude'
 #   Cloudflare zet die branch op een vast testadres (acceptatie.<project>.pages.dev).
 # - Elke run verwerkt ALLE tickets die aandacht nodig hebben (nieuw, of afgekeurd met "🔁 Opnieuw"), één voor één, met een commit per ticket.
 # - Testers keuren per ticket goed of af op het feedbackbord; "Testronde afronden" zet de hele acceptatie-branch live.
-# Nodig: repository-secret ANTHROPIC_API_KEY (API-sleutel uit een eigen workspace in de Claude Console, met maandlimiet).
+# Nodig: repository-secret CLAUDE_CODE_OAUTH_TOKEN (Claude-abonnement van Toon, gemaakt met `claude setup-token`; verloopt na een jaar).
+#   Terug naar API-tegoed: vervang hieronder claude_code_oauth_token door anthropic_api_key: '${{ secrets.ANTHROPIC_API_KEY }}'.
 # Mislukt de Claude-stap, dan krijgt de beheerder een pushmelding als NTFY_TOPIC in Cloudflare is ingesteld (via /api/workflow-melding van de website).
 #   Gebruikslimiet bereikt: geen melding; de tickets blijven liggen en het uurlijkse vangnet pakt ze later op.
 # Uitzetten: Actions > deze workflow > Disable workflow.
@@ -120,7 +121,7 @@ jobs:
         env:
           GH_TOKEN: '${{ github.token }}'
         with:
-          anthropic_api_key: '${{ secrets.ANTHROPIC_API_KEY }}'
+          claude_code_oauth_token: '${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}'
           github_token: '${{ github.token }}'
           claude_args: >-
             --model claude-sonnet-5-5
@@ -175,6 +176,6 @@ jobs:
             exit 0
           fi
           token=$(curl -fsS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=minke-website" | jq -r .value)
-          jq -n --arg r "$reden" '{titel: "Website: feedback-workflow mislukt", tekst: ("Claude kon de feedbacktickets niet verwerken; ze blijven liggen. Reden: " + $r + " Controleer de API-sleutel (ANTHROPIC_API_KEY) of het tegoed.")}' \
+          jq -n --arg r "$reden" '{titel: "Website: feedback-workflow mislukt", tekst: ("Claude kon de feedbacktickets niet verwerken; ze blijven liggen. Reden: " + $r + " Controleer het token (CLAUDE_CODE_OAUTH_TOKEN) of het tegoed.")}' \
             | curl -sS -m 20 -X POST -H "Authorization: Bearer $token" -H 'content-type: application/json' --data @- https://minke-website.pages.dev/api/workflow-melding || true
           exit 1
