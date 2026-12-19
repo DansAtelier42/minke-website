@@ -4,7 +4,7 @@ Lees eerst `AGENTS.md` (werkwijze en huisstijl) en `LEESMIJ.md` (waar alle inhou
 
 ## Feedback van testers (acceptatietest)
 
-Testers plaatsen opmerkingen via de knop op het testadres (acceptatie.minkeelisabrands.pages.dev). Die worden GitHub-issues met label `feedback`
+Testers plaatsen opmerkingen via de knop op het testadres (acceptatie.minke-website.pages.dev). Die worden GitHub-issues met label `feedback`
 in DansAtelier42/minke-website. Normaal verwerkt `.github/workflows/feedback-claude.yml` ze automatisch. Doe je het met de hand ("verwerk de nieuwe feedback"):
 
 - Werk uitsluitend op branch `acceptatie` (eerst `git merge origin/main`). Geen aparte branches of pull requests per ticket. Nooit rechtstreeks op `main`.

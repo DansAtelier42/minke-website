@@ -35,13 +35,13 @@ Open daarna http://localhost:8080.
 ## Feedback geven (testers)
 
 Opmerkingen over de website geef je op het testadres, niet op de echte site:
-https://acceptatie.minkeelisabrands.pages.dev
+https://acceptatie.minke-website.pages.dev
 
 1. Klik rechtsonder op **💬 Opmerking**, klik het onderdeel aan waar je opmerking over gaat (of kies "Hele pagina") en typ je opmerking.
    Er gaat vanzelf een schermafbeelding mee. Je kunt ook een bijlage meesturen (bijv. een document met nieuwe tekst of een foto), max. 3 bestanden van 5 MB.
 2. De eerste keer vul je je naam en de toegangscode in; je browser onthoudt ze.
 3. Elke opmerking wordt een ticket (GitHub-issue met label `feedback`). Claude verwerkt het automatisch op het testadres, meestal binnen een paar minuten.
-4. Volg alles op het feedbackbord: https://acceptatie.minkeelisabrands.pages.dev/feedback/
+4. Volg alles op het feedbackbord: https://acceptatie.minke-website.pages.dev/feedback/
    - Kolommen: Nieuw / in behandeling, Klaar om te testen, Akkoord, Afgerond.
    - Stelt Claude een vraag, dan beantwoord je die op het bord.
    - Bij "Klaar om te testen": kijk op het testadres en klik **Akkoord**, of **Klopt nog niet** met een korte toelichting. Dan gaat Claude verder.

@@ -1,10 +1,10 @@
 // POST /api/workflow-melding — een GitHub-workflow van deze repository meldt een probleem aan de beheerder (ntfy).
 // Geen gedeeld geheim: de workflow stuurt zijn GitHub-OIDC-token mee (Authorization: Bearer), dat hier wordt gecontroleerd
-// (handtekening van GitHub, uitgever, doelgroep "minkeelisabrands", repository, geldigheid).
+// (handtekening van GitHub, uitgever, doelgroep "minke-website", repository, geldigheid).
 import { json, fout, meldToon, repo } from "../../lib/feedback.js";
 
 const UITGEVER = "https://token.actions.githubusercontent.com";
-const DOELGROEP = "minkeelisabrands";
+const DOELGROEP = "minke-website";
 
 const b64url = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
 const leesDeel = (s) => JSON.parse(new TextDecoder().decode(b64url(s)));

@@ -174,7 +174,7 @@ jobs:
             echo "::notice::Gebruikslimiet bereikt; de tickets blijven liggen tot het vangnet ze opnieuw oppakt."
             exit 0
           fi
-          token=$(curl -fsS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=minkeelisabrands" | jq -r .value)
+          token=$(curl -fsS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=minke-website" | jq -r .value)
           jq -n --arg r "$reden" '{titel: "Website: feedback-workflow mislukt", tekst: ("Claude kon de feedbacktickets niet verwerken; ze blijven liggen. Reden: " + $r + " Controleer de API-sleutel (ANTHROPIC_API_KEY) of het tegoed.")}' \
-            | curl -sS -m 20 -X POST -H "Authorization: Bearer $token" -H 'content-type: application/json' --data @- https://minkeelisabrands.pages.dev/api/workflow-melding || true
+            | curl -sS -m 20 -X POST -H "Authorization: Bearer $token" -H 'content-type: application/json' --data @- https://minke-website.pages.dev/api/workflow-melding || true
           exit 1

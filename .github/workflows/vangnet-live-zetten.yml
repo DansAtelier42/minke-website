@@ -13,4 +13,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Vraag de website om te controleren
-        run: curl -fsS -m 30 https://minkeelisabrands.pages.dev/api/vangnet
+        run: curl -fsS -m 30 https://minke-website.pages.dev/api/vangnet
