@@ -1,0 +1,18 @@
+---
+layout: basis.njk
+pagination:
+  data: paginas
+  size: 1
+  alias: p
+  resolve: values
+permalink: "{{ p.pad }}/"
+eleventyComputed:
+  titel: "{{ p.titel }}"
+  intro: "{{ p.intro }}"
+  omschrijving: "{{ p.omschrijving or p.intro }}"
+  kopFoto: "{{ p.foto | fotoSrc }}"
+  ogFoto: "{{ p.foto | fotoSrc }}"
+---
+{% include "paginakop.njk" %}
+{% set secties = p.secties %}
+{% include "secties.njk" %}

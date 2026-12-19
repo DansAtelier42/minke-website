@@ -1,0 +1,65 @@
+{
+  "titel": "Minke Elisa Brands",
+  "secties": [
+    {
+      "soort": "hero",
+      "titel": "Minke Elisa Brands",
+      "tekst": "Choreografie, workshops & dansles",
+      "foto": "/img/IMG_Home_002.jpg",
+      "knoppen": [
+        {
+          "label": "Producties",
+          "link": "/producties/"
+        },
+        {
+          "label": "Workshops",
+          "link": "/workshops/"
+        },
+        {
+          "label": "Contact",
+          "link": "/contact/"
+        }
+      ]
+    },
+    {
+      "soort": "quote",
+      "tekst": "I love to play with mathematical metaphors, which are performed through intelligent craftsmanship in different professional areas. My need to search for harmony and simplicity is built on complex strategies. It’s a privilege to find these people and be able to work and explore with them.",
+      "naam": "Minke Elisa Brands"
+    },
+    {
+      "soort": "foto-tekst",
+      "kop": "Choreograaf, danser en coach",
+      "foto": "/img/Minke_About_001.jpg",
+      "html": "<p>Minke is choreograaf, danser en coach. Ze studeerde af aan de Vaganova Ballet Academy in Sint Petersburg (Rusland) en danste tien jaar bij onder meer Het Nationale Ballet.</p>",
+      "knoppen": [
+        {
+          "label": "Over Minke",
+          "link": "/minke-elisa-brands/"
+        }
+      ]
+    },
+    {
+      "soort": "kaarten",
+      "items": [
+        {
+          "titel": "Producties",
+          "tekst": "Voorstellingen, dansfilm en projecten.",
+          "foto": "/img/VID_Zing2.jpg",
+          "link": "/producties/"
+        },
+        {
+          "titel": "Workshops",
+          "tekst": "Voor scholen en studenten, bedrijven en particulieren.",
+          "foto": "/img/WS_VB_DANSL.jpg",
+          "link": "/workshops/"
+        },
+        {
+          "titel": "Dans Atelier 42",
+          "tekst": "De creatieve kweekvijver voor danstalent.",
+          "foto": "/img/IMG_dans24_01.jpg",
+          "link": "/dans-atelier-42/"
+        }
+      ]
+    }
+  ]
+}

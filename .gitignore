@@ -1,0 +1,7 @@
+node_modules/
+_site/
+# Bronbestanden van de oude WordPress-site: niet in de repo (bevatten o.a. adressen van gebruikers)
+*.wordpress.*.xml
+wp-origineel/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,11 @@
+{
+  "pad": "/workshops/voor-bedrijven",
+  "titel": "Voor bedrijven",
+  "intro": "",
+  "secties": [
+    {
+      "soort": "lijst-workshops",
+      "groep": "bedrijven"
+    }
+  ]
+}

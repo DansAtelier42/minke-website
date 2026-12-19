@@ -1,0 +1,11 @@
+{
+  "pad": "/workshops/voor-particulieren",
+  "titel": "Voor particulieren",
+  "intro": "",
+  "secties": [
+    {
+      "soort": "lijst-workshops",
+      "groep": "particulieren"
+    }
+  ]
+}

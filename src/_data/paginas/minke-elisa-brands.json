@@ -1,0 +1,34 @@
+{
+  "pad": "/minke-elisa-brands",
+  "titel": "Minke Elisa Brands",
+  "intro": "Choreograaf, danser en coach.",
+  "secties": [
+    {
+      "soort": "foto-tekst",
+      "foto": "/img/Minke_About_001.jpg",
+      "html": "<p>Minke is choreograaf, danser en coach. Ze studeerde af aan de Vaganova Ballet Academy in Sint Petersburg (Rusland) en danste tien jaar bij onder meer Het Nationale Ballet in Amsterdam, Shusaku/Bodytorium en de Rotterdamse Dansgroep.</p>"
+    },
+    {
+      "soort": "tekst",
+      "kop": "Van danser naar choreograaf",
+      "html": "<p>Minke werd steeds meer choreograaf. In 2002 studeerde ze af aan de Rotterdamse Dansacademie (Codarts), differentiatie Choreografie. In 2003 richtte ze Dc/dK op (DC 1 II High/Danskern Utrecht), een creatief dansgezelschap dat naast dans ruimte biedt aan andere kunstdisciplines: live zang en muziek, live tekenen, decor, projecties en kostuums.</p><p>Haar bewegingsmateriaal ontstaat vanuit het concept, in principe altijd samen met andere disciplines. Zo ontstaat bij elke choreografie een eigen idioom. Haar werk vindt ook zijn weg naar het buitenland.</p>"
+    },
+    {
+      "soort": "foto-tekst",
+      "fotoRechts": true,
+      "foto": "/img/Minke_About_002.jpg",
+      "kop": "Dans Atelier 42",
+      "html": "<p>In 2012 richtte Minke Dans Atelier 42 op: een studio voor klassiek ballet, moderne dans, spitzen, coaching en choreografie voor kinderen, jongeren en volwassenen. De studio komt voort uit Minkes wens om dans dynamisch in de samenleving te brengen en een kweekvijver te zijn voor nieuw danstalent.</p><p><em>“Dans is de oudste vorm van communicatie. Zonder woorden. Dans gaat over de grenzen van taal, landen en leeftijden heen. Dans is multicultureel en multidisciplinair. Dans draagt de emotionele herkenning voor groei en ontwikkeling van de mens, en draagt zo bij aan een gezonde levenshouding.”</em></p>"
+    },
+    {
+      "soort": "tekst",
+      "kop": "Beweging is communicatie",
+      "html": "<p>Voor Minke staat communicatie voorop, als danser en als maker. Alles beweegt rondom en vanuit communicatie. Wat wil de danser zeggen? Wat bedoelt de choreograaf?</p>"
+    },
+    {
+      "soort": "tekst",
+      "kop": "Dansen in de wereld",
+      "html": "<p>Dans staat niet op zichzelf. De dansers staan in een wereld. Hoe vindt de interactie plaats? Minke laat werelden elkaar raken. De danser volgt de improviserende musicus. De kunstenaar tekent wat de danser toont. Het natte gras laat de dansers vliegen. Een aria van Bach wordt beweging.</p>"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+---
+layout: basis.njk
+pagination:
+  data: producties
+  size: 1
+  alias: p
+permalink: "producties/{{ p.slug }}/"
+eleventyComputed:
+  titel: "{{ p.titel }}"
+  omschrijving: "{{ p.kort }}"
+  ogFoto: "{{ p.foto | fotoSrc }}"
+---
+{% set terug = { url: "/producties/", label: "Alle producties" } %}
+{% set item = p %}{% set bovenkop = p.jaar %}
+{% include "detail.njk" %}

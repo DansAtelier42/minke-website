@@ -1,0 +1,429 @@
+[
+  {
+    "jaar": 2015,
+    "items": [
+      {
+        "datum": "11 januari",
+        "titel": "Duik in ’t Zand: Culturele Zondag Nieuwjaarsduik",
+        "plaats": "",
+        "html": "<p>Presentatie Dans Atelier 42</p>"
+      },
+      {
+        "datum": "7 juni",
+        "titel": "Zingende Beelden",
+        "plaats": "Maximapark, Leidsche Rijn",
+        "html": "<p>Choreografische route langs verschillende kunstobjecten</p>"
+      }
+    ]
+  },
+  {
+    "jaar": 2014,
+    "items": [
+      {
+        "datum": "13 april",
+        "titel": "Dansdag Dansers Collectief Hoorn",
+        "plaats": "",
+        "html": "<p>Workshop ‘Een Choreografie vangen’</p>"
+      },
+      {
+        "datum": "27 april",
+        "titel": "Circus workshop",
+        "plaats": "",
+        "html": "<p>Met Turnvereniging Longa, Circus Diedom en Dans Atelier 42</p>"
+      },
+      {
+        "datum": "1 en 8 juni",
+        "titel": "Atelierroute Utrecht: openbare repetities Oceania",
+        "plaats": "",
+        "html": ""
+      },
+      {
+        "datum": "4 juli",
+        "titel": "Oceania: generale repetitie met publiek",
+        "plaats": "Kersenboomgaard Ateliers, Utrecht",
+        "html": ""
+      },
+      {
+        "datum": "5 juli",
+        "titel": "Oceania: middag- en avondvoorstelling",
+        "plaats": "Kersenboomgaard Ateliers, Utrecht",
+        "html": ""
+      },
+      {
+        "datum": "6 juli",
+        "titel": "Oceania: middagvoorstelling",
+        "plaats": "Kersenboomgaard Ateliers, Utrecht",
+        "html": ""
+      },
+      {
+        "datum": "6 september",
+        "titel": "Uitfeest Vleuterweide: mini Oceania",
+        "plaats": "",
+        "html": ""
+      },
+      {
+        "datum": "2 oktober",
+        "titel": "Parade Paden: generale repetitie met publiek",
+        "plaats": "De Fabrique, Maarssen",
+        "html": ""
+      },
+      {
+        "datum": "3 oktober",
+        "titel": "Parade Paden: première, jubileum BNG",
+        "plaats": "De Fabrique, Maarssen",
+        "html": ""
+      },
+      {
+        "datum": "10 en 11 december",
+        "titel": "Kijklessen",
+        "plaats": "Dans Atelier 42",
+        "html": ""
+      }
+    ]
+  },
+  {
+    "jaar": 2013,
+    "items": [
+      {
+        "datum": "13 januari",
+        "titel": "Nieuwjaarsduik: voorproef 27th CHARACTER",
+        "plaats": "Sterrenwacht Sonnenborgh, Utrecht",
+        "html": ""
+      },
+      {
+        "datum": "24 februari",
+        "titel": "Inlooprepetitie 27th CHARACTER",
+        "plaats": "Dans Atelier 42, Utrecht",
+        "html": ""
+      },
+      {
+        "datum": "12 maart",
+        "titel": "Preview 27th CHARACTER",
+        "plaats": "Theater Kikker, Utrecht",
+        "html": "<p>21:00 uur</p>"
+      },
+      {
+        "datum": "2 april",
+        "titel": "Preview 27th CHARACTER",
+        "plaats": "Theater Kikker, Utrecht",
+        "html": "<p>21:00 uur</p>"
+      },
+      {
+        "datum": "13 april",
+        "titel": "Interference: dansfilm op waterscherm",
+        "plaats": "Oudegracht, ter hoogte van de Winkel van Sinkel, Utrecht",
+        "html": "<p>22.15, 22.45, 23.15, 23.45 en 00.15 uur</p>"
+      },
+      {
+        "datum": "23 april",
+        "titel": "Preview 27th CHARACTER",
+        "plaats": "Theater Kikker, Utrecht",
+        "html": "<p>21:00 uur</p>"
+      },
+      {
+        "datum": "7 mei",
+        "titel": "Première 27th CHARACTER",
+        "plaats": "Theater Kikker, Utrecht",
+        "html": "<p>20:30 uur</p>"
+      },
+      {
+        "datum": "8 mei",
+        "titel": "Voorstelling 27th CHARACTER",
+        "plaats": "Theater Kikker, Utrecht",
+        "html": "<p>20:30 uur</p>"
+      },
+      {
+        "datum": "9 juni",
+        "titel": "Kersenboomgaard Bloeit: fragmenten uit 27th CHARACTER",
+        "plaats": "",
+        "html": ""
+      },
+      {
+        "datum": "27 t/m 30 juni",
+        "titel": "ICARUS",
+        "plaats": "Fusion Festival, Duitsland",
+        "html": ""
+      },
+      {
+        "datum": "11 t/m 14 juli",
+        "titel": "ICARUS",
+        "plaats": "Exit Festival, Servië",
+        "html": ""
+      },
+      {
+        "datum": "24 t/m 28 juli",
+        "titel": "Workshop Zomer-gaART",
+        "plaats": "",
+        "html": ""
+      },
+      {
+        "datum": "1 september",
+        "titel": "Uitfeest: open lessen bij Dans Atelier 42",
+        "plaats": "",
+        "html": ""
+      },
+      {
+        "datum": "21 september",
+        "titel": "Muzikaal Terwijde: promotieworkshop voor Dans Atelier 42",
+        "plaats": "",
+        "html": ""
+      },
+      {
+        "datum": "11 en 12 december",
+        "titel": "Kijklessen",
+        "plaats": "Dans Atelier 42",
+        "html": ""
+      }
+    ]
+  },
+  {
+    "jaar": 2012,
+    "items": [
+      {
+        "datum": "28 januari",
+        "titel": "Dûns op è Kop",
+        "plaats": "De Harmonie, Leeuwarden",
+        "html": ""
+      },
+      {
+        "datum": "11 maart",
+        "titel": "Omrop Fryslân",
+        "plaats": "",
+        "html": "<p>15:30 uur</p>"
+      },
+      {
+        "datum": "19 mei",
+        "titel": "Open Dagen Kersenboomgaard",
+        "plaats": "",
+        "html": "<p><a href=\"https://www.dansatelier42.nl/\">www.dansatelier42.nl</a></p>"
+      },
+      {
+        "datum": "20 mei",
+        "titel": "Open Dagen Kersenboomgaard",
+        "plaats": "",
+        "html": ""
+      },
+      {
+        "datum": "20 mei",
+        "titel": "Mijnewel-jouweniet (première)",
+        "plaats": "Parkdans Eindhoven",
+        "html": "<p>14:00 en 15:30 uur</p>"
+      },
+      {
+        "datum": "27 mei",
+        "titel": "Mijnewel-jouweniet",
+        "plaats": "Floriade Venlo",
+        "html": "<p>13:00 uur</p>"
+      },
+      {
+        "datum": "30 mei",
+        "titel": "Mijnewel-jouweniet",
+        "plaats": "B.S. De Schalm",
+        "html": "<p>2 voorstellingen</p>"
+      },
+      {
+        "datum": "31 mei",
+        "titel": "Mijnewel-jouweniet",
+        "plaats": "B.S. De Triangel",
+        "html": "<p>1 voorstelling</p>"
+      },
+      {
+        "datum": "31 mei",
+        "titel": "Interference: dansfilm (première)",
+        "plaats": "",
+        "html": "<p>FilmFront Festival</p>"
+      },
+      {
+        "datum": "3 juni",
+        "titel": "Mijnewel-jouweniet: Culturele Zondag Utrecht Danst!",
+        "plaats": "Mariaplaats, The Theatre, Utrecht",
+        "html": "<p>13:30 en 15:15 uur</p>"
+      },
+      {
+        "datum": "5 juni",
+        "titel": "Mijnewel-jouweniet",
+        "plaats": "B.S. De Kameleon",
+        "html": "<p>2 voorstellingen</p>"
+      },
+      {
+        "datum": "7 juni",
+        "titel": "Mijnewel-jouweniet",
+        "plaats": "B.S. De Leilinde",
+        "html": "<p>2 voorstellingen</p>"
+      },
+      {
+        "datum": "8 juni",
+        "titel": "Mijnewel-jouweniet",
+        "plaats": "Theater Kunstbalie, Tilburg",
+        "html": "<p>Aanvang 19:30 uur</p>"
+      },
+      {
+        "datum": "11 juni",
+        "titel": "Mijnewel-jouweniet",
+        "plaats": "De Bodde",
+        "html": "<p>1 voorstelling</p>"
+      },
+      {
+        "datum": "13 juni",
+        "titel": "Mijnewel-jouweniet",
+        "plaats": "B.S. Jan Ligthart, Huibeven",
+        "html": "<p>3 voorstellingen</p>"
+      },
+      {
+        "datum": "14 juni",
+        "titel": "Mijnewel-jouweniet",
+        "plaats": "B.S. Jan Ligthart, Huibeven",
+        "html": "<p>2 voorstellingen</p>"
+      },
+      {
+        "datum": "15 juni",
+        "titel": "Mijnewel-jouweniet",
+        "plaats": "Theater Kunstbalie, Tilburg",
+        "html": "<p>Aanvang 19:30 uur</p>"
+      }
+    ]
+  },
+  {
+    "jaar": 2011,
+    "items": [
+      {
+        "datum": "12 april",
+        "titel": "E-motion in Delay (première)",
+        "plaats": "Tanzhaus Compagnie Fredewess, Hannover",
+        "html": ""
+      },
+      {
+        "datum": "13 april",
+        "titel": "E-motion in Delay",
+        "plaats": "Tanzhaus Compagnie Fredewess, Hannover",
+        "html": ""
+      },
+      {
+        "datum": "14 april",
+        "titel": "E-motion in Delay",
+        "plaats": "Tanzhaus Compagnie Fredewess, Hannover",
+        "html": ""
+      },
+      {
+        "datum": "15 april",
+        "titel": "E-motion in Delay",
+        "plaats": "Tanzhaus Compagnie Fredewess, Hannover",
+        "html": ""
+      },
+      {
+        "datum": "16 april",
+        "titel": "E-motion in Delay",
+        "plaats": "Tanzhaus Compagnie Fredewess, Hannover",
+        "html": ""
+      },
+      {
+        "datum": "27 april",
+        "titel": "Space in Between",
+        "plaats": "Tanzwochen Dresden",
+        "html": ""
+      },
+      {
+        "datum": "28 april",
+        "titel": "Space in Between",
+        "plaats": "Tanzwochen Dresden",
+        "html": ""
+      },
+      {
+        "datum": "29 mei",
+        "titel": "Voorproefje E-motion in Delay",
+        "plaats": "Theater Kikker, Utrecht",
+        "html": "<p>Culturele Zondagen, Utrecht Danst!</p>"
+      },
+      {
+        "datum": "14 juni",
+        "titel": "Doe maar gek dan doe je al normaal genoeg!",
+        "plaats": "B.S. de Klimop, Kaatsheuvel",
+        "html": ""
+      },
+      {
+        "datum": "15 juni",
+        "titel": "Doe maar gek dan doe je al normaal genoeg!",
+        "plaats": "B.S. Oberon, Den Bosch",
+        "html": ""
+      },
+      {
+        "datum": "16 juni",
+        "titel": "Doe maar gek dan doe je al normaal genoeg!",
+        "plaats": "B.S. Besoyen, Waalwijk",
+        "html": "<p>2 voorstellingen</p>"
+      },
+      {
+        "datum": "17 juni",
+        "titel": "Doe maar gek dan doe je al normaal genoeg!",
+        "plaats": "B.S. de Bodde, Tilburg",
+        "html": ""
+      },
+      {
+        "datum": "20 juni",
+        "titel": "Doe maar gek dan doe je al normaal genoeg!",
+        "plaats": "B.S. Melodie, Etten-Leur",
+        "html": ""
+      },
+      {
+        "datum": "20 juni",
+        "titel": "Doe maar gek dan doe je al normaal genoeg!",
+        "plaats": "B.S. Willibrordus, Diessen",
+        "html": ""
+      },
+      {
+        "datum": "21 juni",
+        "titel": "Doe maar gek dan doe je al normaal genoeg!",
+        "plaats": "B.S. de Sprockt, Tilburg",
+        "html": "<p>3 voorstellingen</p>"
+      },
+      {
+        "datum": "22 juni",
+        "titel": "Doe maar gek dan doe je al normaal genoeg!",
+        "plaats": "B.S. de Schalm, Vught",
+        "html": "<p>2 voorstellingen</p>"
+      },
+      {
+        "datum": "23 juni",
+        "titel": "Doe maar gek dan doe je al normaal genoeg!",
+        "plaats": "B.S. Baardwijk, Waalwijk",
+        "html": "<p>2 voorstellingen</p>"
+      },
+      {
+        "datum": "28 juni",
+        "titel": "Doe maar gek dan doe je al normaal genoeg!",
+        "plaats": "Kunstbalie, Tilburg",
+        "html": "<p>19.30 en 20.30 uur</p>"
+      },
+      {
+        "datum": "4 september",
+        "titel": "Fragment uit E-motion in Delay",
+        "plaats": "Utrechts Uitfeest, Utrecht",
+        "html": ""
+      },
+      {
+        "datum": "6 oktober",
+        "titel": "E-motion in Delay en Space in Between: combinatieprogramma (Nederlandse première)",
+        "plaats": "Theater Kikker, Utrecht",
+        "html": ""
+      },
+      {
+        "datum": "7 oktober",
+        "titel": "E-motion in Delay en Space in Between: combinatieprogramma",
+        "plaats": "Theater Kikker, Utrecht",
+        "html": ""
+      },
+      {
+        "datum": "8 oktober",
+        "titel": "E-motion in Delay en Space in Between: combinatieprogramma",
+        "plaats": "Theater Kikker, Utrecht",
+        "html": ""
+      },
+      {
+        "datum": "14 oktober",
+        "titel": "E-motion in Delay",
+        "plaats": "Südtirol, Italië",
+        "html": ""
+      }
+    ]
+  }
+]

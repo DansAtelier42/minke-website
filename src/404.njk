@@ -1,0 +1,19 @@
+---
+layout: basis.njk
+permalink: /404.html
+eleventyExcludeFromCollections: true
+geenIndex: true
+titel: "Pagina niet gevonden"
+---
+{% set secties = [{
+  "soort": "tekst",
+  "kop": "Pagina niet gevonden",
+  "html": "<p>Deze pagina bestaat niet (meer). Misschien vind je wat je zoekt via een van deze pagina's.</p>",
+  "knoppen": [
+    { "label": "Naar de homepage", "link": "/" },
+    { "label": "Producties", "link": "/producties/" },
+    { "label": "Workshops", "link": "/workshops/" },
+    { "label": "Contact", "link": "/contact/" }
+  ]
+}] %}
+{% include "secties.njk" %}

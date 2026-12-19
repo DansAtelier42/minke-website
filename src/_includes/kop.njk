@@ -1,0 +1,30 @@
+{%- macro actief(url) -%}{% if page.url == url or (url != "/" and page.url.startsWith(url)) %} aria-current="page"{% endif %}{%- endmacro -%}
+<header class="kop">
+  <a class="kop__naam" href="/" aria-label="{{ site.naam }}, naar de homepage">{% if site.logo %}<img src="{{ site.logo }}" alt="{{ site.naam }}" width="345" height="110">{% else %}{{ site.naam }}{% if site.ondertitel %}<span>{{ site.ondertitel }}</span>{% endif %}{% endif %}</a>
+  <nav class="kop__menu" aria-label="Hoofdmenu">
+    {% for item in site.menu %}
+    {% if item.sub and item.sub.length %}
+    <div class="kop__groep">
+      <a href="{{ item.url }}"{{ actief(item.url) }}>{{ item.label }}</a>
+      <div class="kop__sub">{% for s in item.sub %}<a href="{{ s.url }}"{{ actief(s.url) }}>{{ s.label }}</a>{% endfor %}</div>
+    </div>
+    {% else %}
+    <a href="{{ item.url }}"{{ actief(item.url) }}>{{ item.label }}</a>
+    {% endif %}
+    {% endfor %}
+  </nav>
+  <button class="kop__hamburger" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="lade">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<div class="lade" id="lade" hidden>
+  <div class="lade__achtergrond" data-sluit></div>
+  <nav class="lade__paneel" aria-label="Menu">
+    <button class="lade__sluit" type="button" aria-label="Menu sluiten" data-sluit>&times;</button>
+    {% for item in site.menu %}
+      <a href="{{ item.url }}"{{ actief(item.url) }}>{{ item.label }}</a>
+      {% for s in item.sub %}<a class="lade__sub" href="{{ s.url }}"{{ actief(s.url) }}>{{ s.label }}</a>{% endfor %}
+    {% endfor %}
+    {% if site.email %}<p class="lade__contact"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>{% endif %}
+  </nav>
+</div>

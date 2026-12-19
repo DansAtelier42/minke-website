@@ -1,0 +1,16 @@
+name: "🛟 Vangnet live zetten"
+# Elk uur: blijft een pull request "Live zetten testronde" langer dan 15 minuten open staan,
+# dan stuurt de website (functie /api/vangnet) de beheerder een pushmelding.
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  controleer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vraag de website om te controleren
+        run: curl -fsS -m 30 https://minkeelisabrands.pages.dev/api/vangnet

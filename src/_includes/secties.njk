@@ -1,0 +1,130 @@
+{# Zet de secties van een pagina om in HTML. Soorten: zie LEESMIJ.md #}
+{% for s in secties %}
+{% if s.soort == "hero" %}
+<section class="hero">
+  {% if s.foto %}<img class="hero__foto" src="{{ s.foto | fotoSrc }}" alt="{{ s.foto | fotoAlt }}" fetchpriority="high">{% endif %}
+  <div class="hero__tekst">
+    <h1>{{ s.titel | safe }}</h1>
+    {% if s.tekst %}<p>{{ s.tekst | safe }}</p>{% endif %}
+    {% if s.knoppen %}<div class="knoppen">{% for k in s.knoppen %}<a class="knop {% if loop.first %}knop--groen{% else %}knop--wit{% endif %}" href="{{ k.link }}">{{ k.label }}</a>{% endfor %}</div>{% endif %}
+  </div>
+</section>
+
+{% elif s.soort == "tekst" %}
+<section class="blok blok--smal"{% if s.anker %} id="{{ s.anker }}"{% endif %}>
+  {% if s.bovenkop %}<p class="bovenkop">{{ s.bovenkop }}</p>{% endif %}
+  {% if s.kop %}<h2>{{ s.kop }}</h2>{% endif %}
+  <div class="opgemaakt">{{ s.html | safe }}</div>
+  {% if s.knoppen %}<div class="knoppen">{% for k in s.knoppen %}<a class="knop {% if loop.first %}knop--groen{% else %}knop--rand{% endif %}" href="{{ k.link }}">{{ k.label }}</a>{% endfor %}</div>{% endif %}
+</section>
+
+{% elif s.soort == "foto-tekst" %}
+<section class="fototekst{% if s.fotoRechts %} fototekst--foto-rechts{% endif %}"{% if s.anker %} id="{{ s.anker }}"{% endif %}>
+  {% if s.foto %}<figure class="fototekst__figuur"><img src="{{ s.foto | fotoSrc }}" alt="{{ s.foto | fotoAlt }}" loading="lazy"></figure>{% endif %}
+  <div class="fototekst__tekst">
+    {% if s.bovenkop %}<p class="bovenkop">{{ s.bovenkop }}</p>{% endif %}
+    {% if s.kop %}<h2>{{ s.kop }}</h2>{% endif %}
+    <div class="opgemaakt">{{ s.html | safe }}</div>
+    {% if s.knoppen %}<div class="knoppen">{% for k in s.knoppen %}<a class="knop knop--groen" href="{{ k.link }}">{{ k.label }}</a>{% endfor %}</div>{% endif %}
+  </div>
+</section>
+
+{% elif s.soort == "kaarten" %}
+<section class="blok"{% if s.anker %} id="{{ s.anker }}"{% endif %}>
+  {% if s.kop %}<h2 class="blok__kop">{{ s.kop }}</h2>{% endif %}
+  {% if s.intro %}<p class="blok__intro">{{ s.intro }}</p>{% endif %}
+  <div class="kaarten">
+    {% for k in s.items %}
+    {% if k.link %}<a class="kaart" href="{{ k.link }}">{% else %}<div class="kaart">{% endif %}
+      {% if k.foto %}<img src="{{ k.foto | fotoSrc }}" alt="" loading="lazy">{% endif %}
+      <div class="kaart__tekst"><h3>{{ k.titel }}</h3>{% if k.tekst %}<p>{{ k.tekst }}</p>{% endif %}</div>
+    {% if k.link %}</a>{% else %}</div>{% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% elif s.soort == "lijst-producties" %}
+<section class="blok"{% if s.anker %} id="{{ s.anker }}"{% endif %}>
+  {% if s.kop %}<h2 class="blok__kop">{{ s.kop }}</h2>{% endif %}
+  {% if s.intro %}<p class="blok__intro">{{ s.intro }}</p>{% endif %}
+  <div class="kaarten">
+    {% for p in producties | gesorteerd %}
+    <a class="kaart" href="/producties/{{ p.slug }}/">
+      {% if p.foto %}<img src="{{ p.foto | fotoSrc }}" alt="" loading="lazy">{% endif %}
+      <div class="kaart__tekst">{% if p.jaar %}<span class="kaart__jaar">{{ p.jaar }}</span>{% endif %}<h3>{{ p.titel }}</h3>{% if p.kort %}<p>{{ p.kort }}</p>{% endif %}</div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% elif s.soort == "lijst-workshops" %}
+<section class="blok"{% if s.anker %} id="{{ s.anker }}"{% endif %}>
+  {% if s.kop %}<h2 class="blok__kop">{{ s.kop }}</h2>{% endif %}
+  {% if s.intro %}<p class="blok__intro">{{ s.intro }}</p>{% endif %}
+  <div class="kaarten">
+    {% for w in workshops | vanGroep(s.groep) | gesorteerd %}
+    <a class="kaart" href="/workshops/{{ w.slug }}/">
+      {% if w.foto %}<img src="{{ w.foto | fotoSrc }}" alt="" loading="lazy">{% endif %}
+      <div class="kaart__tekst"><h3>{{ w.titel }}</h3>{% if w.kort %}<p>{{ w.kort }}</p>{% endif %}</div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% elif s.soort == "fotos" %}
+<section class="blok"{% if s.anker %} id="{{ s.anker }}"{% endif %}>
+  {% if s.kop %}<h2 class="blok__kop">{{ s.kop }}</h2>{% endif %}
+  <div class="fotoraster">{% for f in (s.fotos or s.items) %}<a href="{{ f | fotoSrc }}"><img src="{{ f | fotoSrc }}" alt="{{ f | fotoAlt }}" loading="lazy"></a>{% endfor %}</div>
+</section>
+
+{% elif s.soort == "video" %}
+<section class="blok blok--smal"{% if s.anker %} id="{{ s.anker }}"{% endif %}>
+  {% if s.kop %}<h2>{{ s.kop }}</h2>{% endif %}
+  {% for v in (s.items or [s]) %}<div class="video"><iframe src="{{ v.url | insluiten }}" title="{{ v.titel or 'Video' }}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>{% endfor %}
+</section>
+
+{% elif s.soort == "uitklap" %}
+<section class="blok blok--smal uitklap">
+  {% if s.kop %}<h2>{{ s.kop }}</h2>{% endif %}
+  {% for it in s.items %}
+  <details{% if loop.first %} open{% endif %}><summary>{{ it.titel }}</summary><div class="opgemaakt">{{ it.html | safe }}</div></details>
+  {% endfor %}
+</section>
+
+{% elif s.soort == "agenda" %}
+<section class="blok blok--smal agenda"{% if s.anker %} id="{{ s.anker }}"{% endif %}>
+  {% if s.kop %}<h2>{{ s.kop }}</h2>{% endif %}
+  {% if s.intro %}<p>{{ s.intro }}</p>{% endif %}
+  {% for j in agenda %}
+  <details{% if loop.first %} open{% endif %}><summary>{{ j.jaar }}</summary>
+    {% if j.items and j.items.length %}
+    <ul class="agenda__lijst">{% for a in j.items %}<li>{% if a.datum %}<span class="agenda__datum">{{ a.datum }}</span>{% endif %}<strong>{{ a.titel }}</strong>{% if a.plaats %} <span class="agenda__plaats">{{ a.plaats }}</span>{% endif %}{% if a.html %}<div class="opgemaakt">{{ a.html | safe }}</div>{% endif %}</li>{% endfor %}</ul>
+    {% else %}<div class="opgemaakt">{{ j.html | safe }}</div>{% endif %}
+  </details>
+  {% endfor %}
+</section>
+
+{% elif s.soort == "contactformulier" %}
+{# Statische site: geen formulierverwerking. Zolang er geen formulierdienst is gekozen, een mailknop. #}
+<section class="blok blok--smal contact"{% if s.anker %} id="{{ s.anker }}"{% endif %}>
+  {% if s.kop %}<h2>{{ s.kop }}</h2>{% endif %}
+  {% if s.html %}<div class="opgemaakt">{{ s.html | safe }}</div>{% endif %}
+  {% if site.email %}<p><a class="knop knop--groen" href="mailto:{{ site.email }}">Mail naar {{ site.email }}</a></p>{% endif %}
+</section>
+
+{% elif s.soort == "quote" %}
+<section class="quote"{% if s.anker %} id="{{ s.anker }}"{% endif %}>
+  {% for q in (s.quotes or [{ tekst: s.tekst, naam: s.naam }]) %}<blockquote><p>“{{ q.tekst }}”</p>{% if q.naam %}<footer>{{ q.naam }}</footer>{% endif %}</blockquote>{% endfor %}
+</section>
+
+{% elif s.soort == "kaart" %}
+<section class="blok blok--smal kaartblok"{% if s.anker %} id="{{ s.anker }}"{% endif %}>
+  {% if s.kop %}<h2>{{ s.kop }}</h2>{% endif %}
+  {% if s.adres %}<p>{{ s.adres | safe }}</p>{% endif %}
+  {% if s.adres %}<p><a class="knop knop--rand" href="{% if s.lat %}https://www.openstreetmap.org/?mlat={{ s.lat }}&mlon={{ s.lng }}#map=17/{{ s.lat }}/{{ s.lng }}{% else %}https://www.openstreetmap.org/search?query={{ s.adres | striptags | urlencode }}{% endif %}" target="_blank" rel="noopener">Bekijk op de kaart</a></p>{% endif %}
+</section>
+
+{% elif s.soort == "knoppen" %}
+<section class="blok blok--smal"><div class="knoppen">{% for k in s.items %}<a class="knop knop--groen" href="{{ k.link }}">{{ k.label }}</a>{% endfor %}</div></section>
+{% endif %}
+{% endfor %}

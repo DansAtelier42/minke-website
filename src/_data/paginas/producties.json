@@ -1,0 +1,10 @@
+{
+  "pad": "/producties",
+  "titel": "Producties",
+  "intro": "Het werk van Minke Elisa Brands.",
+  "secties": [
+    {
+      "soort": "lijst-producties"
+    }
+  ]
+}

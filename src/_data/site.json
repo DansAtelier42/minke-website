@@ -1,0 +1,52 @@
+{
+  "naam": "Minke Elisa Brands",
+  "ondertitel": "choreografie, workshops & dansles",
+  "testversie": true,
+  "email": "info@minkeelisabrands.nl",
+  "logo": "/img/LG_Minke_Small4.jpg",
+  "menu": [
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "Minke Elisa Brands",
+      "url": "/minke-elisa-brands/"
+    },
+    {
+      "label": "Producties",
+      "url": "/producties/"
+    },
+    {
+      "label": "Workshops",
+      "url": "/workshops/",
+      "sub": [
+        {
+          "label": "Voor scholen & studenten",
+          "url": "/workshops/voor-scholen-en-studenten/"
+        },
+        {
+          "label": "Voor bedrijven",
+          "url": "/workshops/voor-bedrijven/"
+        },
+        {
+          "label": "Voor particulieren",
+          "url": "/workshops/voor-particulieren/"
+        }
+      ]
+    },
+    {
+      "label": "Dans Atelier 42",
+      "url": "/dans-atelier-42/"
+    },
+    {
+      "label": "Agenda",
+      "url": "/agenda/"
+    },
+    {
+      "label": "Contact",
+      "url": "/contact/"
+    }
+  ],
+  "social": []
+}

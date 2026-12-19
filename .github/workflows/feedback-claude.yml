@@ -1,0 +1,180 @@
+name: '💬 Feedback naar Claude'
+
+# Acceptatietest-werkwijze:
+# - Alle feedbacktickets (issues met label "feedback") worden door Claude opgelost op één vaste branch: "acceptatie".
+#   Cloudflare zet die branch op een vast testadres (acceptatie.<project>.pages.dev).
+# - Elke run verwerkt ALLE tickets die aandacht nodig hebben (nieuw, of afgekeurd met "🔁 Opnieuw"), één voor één, met een commit per ticket.
+# - Testers keuren per ticket goed of af op het feedbackbord; "Testronde afronden" zet de hele acceptatie-branch live.
+# Nodig: repository-secret ANTHROPIC_API_KEY (API-sleutel uit een eigen workspace in de Claude Console, met maandlimiet).
+# Mislukt de Claude-stap, dan krijgt de beheerder een pushmelding als NTFY_TOPIC in Cloudflare is ingesteld (via /api/workflow-melding van de website).
+#   Gebruikslimiet bereikt: geen melding; de tickets blijven liggen en het uurlijkse vangnet pakt ze later op.
+# Uitzetten: Actions > deze workflow > Disable workflow.
+# Vangnet: elk uur kijkt de workflow of er nog tickets liggen die niet zijn opgepakt (bijv. doordat een run haperde).
+
+on:
+  issues:
+    types:
+      - 'opened'
+      - 'reopened'
+  issue_comment:
+    types:
+      - 'created'
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+
+jobs:
+  verwerk:
+    if: |-
+      (
+        github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (
+          contains(github.event.issue.labels.*.name, 'feedback') && !github.event.issue.pull_request && (
+            github.event_name == 'issues' || (
+              github.event_name == 'issue_comment' &&
+              (startsWith(github.event.comment.body, '🔁 Opnieuw') || startsWith(github.event.comment.body, '💬 Antwoord')) &&
+              contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
+            )
+          )
+        )
+      )
+    runs-on: 'ubuntu-latest'
+    # Wachtrij op jobniveau (niet op workflowniveau): dan tellen overgeslagen runs (bijv. een reactie 'Akkoord')
+    # niet mee. GitHub houdt per groep maar één wachtende run vast; een overgeslagen run annuleerde zo een echte.
+    # Zelfde groep als de andere workflow die naar acceptatie pusht: nooit tegelijk.
+    concurrency:
+      group: 'feedback-acceptatie'
+      cancel-in-progress: false
+    timeout-minutes: 40
+    permissions:
+      contents: 'write'
+      issues: 'write'
+      pull-requests: 'write'
+      id-token: 'write'
+    steps:
+      # Liggen er tickets die aandacht nodig hebben? Nieuw of afgekeurd, en de laatste reactie is niet van Claude
+      # (staat er een vraag van Claude, dan wacht het ticket op de tester). Anders stopt de run hier.
+      - name: 'Is er iets te doen?'
+        id: check
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: '${{ github.token }}'
+        run: |-
+          n=$(gh issue list --repo "${{ github.repository }}" --label feedback --state open --limit 100 --json labels,comments --jq '
+            [ .[] | ([.labels[].name]) as $l
+              | select(($l | index("gearchiveerd")) | not)
+              | select(($l | index("afgekeurd")) or ((($l | index("te-testen")) | not) and (($l | index("akkoord")) | not)))
+              | select(((.comments | last | .author.login) // "") | startswith("github-actions") | not)
+            ] | length')
+          echo "Tickets die aandacht nodig hebben: $n"
+          echo "aantal=$n" >> "$GITHUB_OUTPUT"
+
+      - name: 'Code ophalen'
+        if: steps.check.outputs.aantal != '0'
+        timeout-minutes: 3
+        uses: 'actions/checkout@v4'
+        with:
+          fetch-depth: 0
+
+      - name: 'Acceptatie-branch klaarzetten (bijgewerkt met de live site)'
+        if: steps.check.outputs.aantal != '0'
+        timeout-minutes: 3
+        run: |-
+          git config user.name "Claude (feedback)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin acceptatie >/dev/null; then
+            git checkout -B acceptatie origin/acceptatie
+            git merge --no-edit origin/main
+          else
+            git checkout -B acceptatie origin/main
+          fi
+          git push origin acceptatie
+
+      - name: 'Node installeren'
+        if: steps.check.outputs.aantal != '0'
+        timeout-minutes: 4
+        uses: 'actions/setup-node@v4'
+        with:
+          node-version: '22'
+
+      - name: 'Afhankelijkheden installeren'
+        if: steps.check.outputs.aantal != '0'
+        timeout-minutes: 6
+        run: 'npm ci'
+
+      - name: 'Bijlagen van open tickets ophalen'
+        if: steps.check.outputs.aantal != '0'
+        timeout-minutes: 4
+        env:
+          GH_TOKEN: '${{ github.token }}'
+        run: |-
+          gh issue list --label feedback --state open --limit 100 --json number,body > /tmp/tickets.json
+          python3 .github/scripts/bijlagen.py /tmp/tickets.json /tmp/bijlagen "${{ github.repository }}"
+
+      - name: 'Claude verwerkt de feedback'
+        id: claude
+        if: steps.check.outputs.aantal != '0'
+        continue-on-error: true
+        timeout-minutes: 30
+        uses: 'anthropics/claude-code-action@v1'
+        env:
+          GH_TOKEN: '${{ github.token }}'
+        with:
+          anthropic_api_key: '${{ secrets.ANTHROPIC_API_KEY }}'
+          github_token: '${{ github.token }}'
+          claude_args: >-
+            --model claude-sonnet-5-5
+            --max-turns 120
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(npm run build),Bash(git:*),Bash(gh:*),Bash(ls:*),Bash(cp:*),Bash(mkdir:*)"
+          prompt: |
+            Je verwerkt feedback van testers voor de website in repository ${{ github.repository }}.
+            Je staat al op branch `acceptatie` (de testomgeving). Werk ALLEEN op deze branch; maak geen andere branches en geen pull requests.
+            Volg CLAUDE.md, AGENTS.md en LEESMIJ.md. Schrijf alles in het Nederlands, in gewone taal.
+
+            1. Zoek de tickets die aandacht nodig hebben:
+               `gh issue list --label feedback --state open --limit 100 --json number,title,labels`
+               Te verwerken: tickets ZONDER label `te-testen` en ZONDER label `akkoord`, plus alle tickets MET label `afgekeurd`.
+               Zijn er geen, stop dan.
+            2. Verwerk ze één voor één, laagste nummer eerst. Per ticket:
+               a. Lees het ticket en alle reacties: `gh issue view <nummer> --comments`. Een reactie die begint met "🔁 Opnieuw"
+                  is de toelichting van een tester die jouw vorige oplossing afkeurde; los dát op.
+                  Een reactie die begint met "💬 Antwoord" is het antwoord van de tester op jouw vraag; ga daarmee verder.
+                  Is de laatste reactie jouw eigen vraag (nog geen antwoord), sla het ticket dan over zonder iets te doen.
+                  De tabel in het ticket noemt pagina, onderdeel en selector. Staat er een schermafbeelding (pad screenshots/...), haal die op met
+                  `gh api "repos/${{ github.repository }}/contents/<pad>?ref=feedback-screenshots" -H "Accept: application/vnd.github.raw" > /tmp/shot-<nummer>.jpg`
+                  en bekijk het bestand met de Read-tool (het gekozen onderdeel heeft een rood kader).
+                  Heeft het ticket bijlagen (rij "Bijlagen" in de tabel), dan staan die al klaar in `/tmp/bijlagen/<nummer>/`
+                  (`ls /tmp/bijlagen/<nummer>`). Lees ze met de Read-tool; van .docx en .xlsx staat ernaast een .txt met de tekst.
+                  De bijlage is bronmateriaal van de tester: verwerk de inhoud zoals de opmerking vraagt (bijv. nieuwe tekst
+                  voor een pagina). Neem teksten uit de bijlage letterlijk over, tenzij de opmerking iets anders vraagt.
+                  Is een bijlage een afbeelding die op de site moet, kopieer die dan met `cp` naar de juiste map onder `src/img/`.
+               b. Pas alleen aan wat nodig is. Verzin geen teksten, prijzen, tijden of namen.
+                  Is de opmerking onduidelijk of ontbreekt informatie: wijzig niets, plaats je vraag als reactie
+                  (`gh issue comment <nummer> --body "..."`), zet het label `te-testen` NIET, en ga door met het volgende ticket.
+               c. Controleer met `npm run build`. Commit met de boodschap "Feedback #<nummer>: <korte omschrijving>" en `git push origin acceptatie`.
+               d. Labels: `gh issue edit <nummer> --add-label te-testen --remove-label afgekeurd` (een fout over een ontbrekend label mag je negeren).
+               e. Plaats een korte reactie op het ticket (één tot drie zinnen): wat je hebt veranderd, en dat het te testen is op de testomgeving.
+            3. Sluit af met een korte samenvatting van wat je per ticket hebt gedaan.
+
+      # Mislukte Claude-stap: bij een gebruikslimiet niets doen (vangnet elk uur probeert opnieuw), anders de beheerder een melding sturen (alleen als NTFY_TOPIC is ingesteld).
+      - name: 'Mislukt? Beheerder melden'
+        if: steps.check.outputs.aantal != '0' && steps.claude.outcome != 'success'
+        timeout-minutes: 3
+        env:
+          UITVOER: '${{ steps.claude.outputs.execution_file }}'
+          UITKOMST: '${{ steps.claude.outcome }}'
+        run: |-
+          reden=""
+          if [ -n "$UITVOER" ] && [ -f "$UITVOER" ]; then
+            reden=$(jq -r '[.[] | select(.type == "result")] | last | (.result // .error // "") | tostring' "$UITVOER" 2>/dev/null | head -c 400)
+          fi
+          [ -z "$reden" ] && reden="Claude-stap: $UITKOMST (geen foutmelding gevonden)"
+          echo "Reden: $reden"
+          if echo "$reden" | grep -qiE 'usage limit|limit reached|rate limit|resets at|5-hour limit|weekly limit|overloaded'; then
+            echo "::notice::Gebruikslimiet bereikt; de tickets blijven liggen tot het vangnet ze opnieuw oppakt."
+            exit 0
+          fi
+          token=$(curl -fsS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=minkeelisabrands" | jq -r .value)
+          jq -n --arg r "$reden" '{titel: "Website: feedback-workflow mislukt", tekst: ("Claude kon de feedbacktickets niet verwerken; ze blijven liggen. Reden: " + $r + " Controleer de API-sleutel (ANTHROPIC_API_KEY) of het tegoed.")}' \
+            | curl -sS -m 20 -X POST -H "Authorization: Bearer $token" -H 'content-type: application/json' --data @- https://minkeelisabrands.pages.dev/api/workflow-melding || true
+          exit 1

@@ -1,0 +1,27 @@
+{
+  "pad": "/workshops",
+  "titel": "Workshops",
+  "intro": "Workshops voor scholen en studenten, bedrijven en particulieren.",
+  "secties": [
+    {
+      "soort": "kaarten",
+      "items": [
+        {
+          "titel": "Voor scholen & studenten",
+          "foto": "/img/WS_SD_EDU_S.jpg",
+          "link": "/workshops/voor-scholen-en-studenten/"
+        },
+        {
+          "titel": "Voor bedrijven",
+          "foto": "/img/WS_VB_DANSL.jpg",
+          "link": "/workshops/voor-bedrijven/"
+        },
+        {
+          "titel": "Voor particulieren",
+          "foto": "/img/WS_PART_WORK.jpg",
+          "link": "/workshops/voor-particulieren/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<section class="paginakop{% if kopFoto %} paginakop--foto{% endif %}">
+  {% if kopFoto %}<img class="paginakop__foto" src="{{ kopFoto }}" alt="" fetchpriority="high">{% endif %}
+  <div class="paginakop__tekst">
+    {% if bovenkop %}<p class="bovenkop">{{ bovenkop }}</p>{% endif %}
+    <h1>{{ titel }}</h1>
+    {% if intro %}<p>{{ intro }}</p>{% endif %}
+  </div>
+</section>

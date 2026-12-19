@@ -1,0 +1,62 @@
+{
+  "pad": "/dans-atelier-42",
+  "titel": "Dans Atelier 42",
+  "intro": "De creatieve kweekvijver voor danstalent!",
+  "secties": [
+    {
+      "soort": "tekst",
+      "html": "<p>Dans Atelier 42 is in 2012 opgericht door choreograaf Minke Elisa Brands. De studio in Utrecht Leidsche Rijn biedt moderne dans, ballet en choreografie voor kinderen, jongeren en volwassenen. Dans Atelier 42 laat zich zien in de wijk en in Utrecht en werkt samen met andere kunstenaars en kunstorganisaties. Met plezier in dans leren leerlingen technieken die de basis vormen voor creatieve dansers.</p>"
+    },
+    {
+      "soort": "fotos",
+      "items": [
+        {
+          "src": "/img/IMG_dans24_01.jpg",
+          "alt": "Dans Atelier 42"
+        },
+        {
+          "src": "/img/IMG_dans24_02.jpg",
+          "alt": "Dans Atelier 42"
+        },
+        {
+          "src": "/img/IMG_dans24_03.jpg",
+          "alt": "Dans Atelier 42"
+        },
+        {
+          "src": "/img/IMG_dans24_04.jpg",
+          "alt": "Dans Atelier 42"
+        },
+        {
+          "src": "/img/IMG_dans24_05.jpg",
+          "alt": "Dans Atelier 42"
+        },
+        {
+          "src": "/img/IMG_dans24_06.jpg",
+          "alt": "Dans Atelier 42"
+        },
+        {
+          "src": "/img/IMG_dans24_07.jpg",
+          "alt": "Dans Atelier 42"
+        },
+        {
+          "src": "/img/IMG_dans24_08.jpg",
+          "alt": "Dans Atelier 42"
+        },
+        {
+          "src": "/img/IMG_dans24_09.jpg",
+          "alt": "Dans Atelier 42"
+        }
+      ]
+    },
+    {
+      "soort": "tekst",
+      "html": "<p>Dans Atelier 42 komt voort uit Minkes wens om dans dynamisch in de samenleving te brengen en een kweekvijver te zijn voor nieuw danstalent.</p><p>Naast inspirerende lessen maakt Dans Atelier 42 elke twee jaar een eindproductie met alle leerlingen. Kinderen, jeugd en volwassenen werken zo op een leuke manier samen, laten zien wat ze in twee jaar hebben geleerd en doen productie-ervaring op.</p>",
+      "knoppen": [
+        {
+          "label": "Proefles? Naar de website van Dans Atelier 42",
+          "link": "https://www.dansatelier42.nl/"
+        }
+      ]
+    }
+  ]
+}

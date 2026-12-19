@@ -1,0 +1,8 @@
+---
+layout: basis.njk
+eleventyComputed:
+  titel: "{{ home.titel }}"
+  omschrijving: "{{ home.intro }}"
+---
+{% set secties = home.secties %}
+{% include "secties.njk" %}

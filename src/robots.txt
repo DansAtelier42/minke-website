@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /feedback/
+Allow: /
+
+Sitemap: https://www.minkeelisabrands.nl/sitemap.xml

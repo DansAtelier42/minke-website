@@ -1,0 +1,18 @@
+<footer class="voet">
+  <div class="voet__kolommen">
+    <div>
+      <p class="voet__naam">{{ site.naam }}</p>
+      {% if site.ondertitel %}<p>{{ site.ondertitel }}</p>{% endif %}
+    </div>
+    <div>
+      <h2>Menu</h2>
+      {% for item in site.menu %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor %}
+    </div>
+    <div>
+      <h2>Contact</h2>
+      {% if site.email %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}
+      {% for s in site.social %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.naam or s.label }}</a>{% endfor %}
+    </div>
+  </div>
+  <p class="voet__klein">© {{ "now" | jaar }} {{ site.naam }}</p>
+</footer>

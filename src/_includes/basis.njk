@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set isFeedback = page.url and page.url.indexOf("/feedback") == 0 -%}
+  {%- set paginaOmschrijving = (omschrijving | striptags | trim) or site.omschrijving or site.ondertitel -%}
+  {% if site.testversie or build.branch != "main" or isFeedback or geenIndex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <title>{% if titel and page.url != "/" %}{{ titel | striptags }} · {{ site.naam }}{% else %}{{ site.naam }} · {{ site.ondertitel }}{% endif %}</title>
+  <meta name="description" content="{{ paginaOmschrijving | truncate(170, true, '…') }}">
+  {% if not isFeedback and not geenIndex and page.url %}<link rel="canonical" href="https://www.minkeelisabrands.nl{{ page.url }}">{% endif %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <link rel="icon" href="/favicon.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="{{ site.naam }}">
+  <meta property="og:title" content="{{ (titel | striptags) if (titel and page.url != '/') else site.naam }}">
+  <meta property="og:description" content="{{ paginaOmschrijving | truncate(200, true, '…') }}">
+  {% if ogFoto %}<meta property="og:image" content="https://www.minkeelisabrands.nl{{ ogFoto }}">{% endif %}
+</head>
+<body class="{{ bodyklasse }}">
+  {% include "kop.njk" %}
+  <main id="inhoud">
+    {{ content | safe }}
+  </main>
+  {% include "voet.njk" %}
+  <script src="/js/menu.js" defer></script>
+  <script src="/js/feedback.js" data-branch="{{ build.branch }}" data-commit="{{ build.commit }}" defer></script>
+</body>
+</html>

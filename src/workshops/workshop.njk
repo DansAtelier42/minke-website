@@ -1,0 +1,16 @@
+---
+layout: basis.njk
+pagination:
+  data: workshops
+  size: 1
+  alias: w
+permalink: "workshops/{{ w.slug }}/"
+eleventyComputed:
+  titel: "{{ w.titel }}"
+  omschrijving: "{{ w.kort }}"
+  ogFoto: "{{ w.foto | fotoSrc }}"
+---
+{% set groepen = { "scholen": { url: "/workshops/voor-scholen-en-studenten/", label: "Voor scholen & studenten" }, "bedrijven": { url: "/workshops/voor-bedrijven/", label: "Voor bedrijven" }, "particulieren": { url: "/workshops/voor-particulieren/", label: "Voor particulieren" } } %}
+{% set terug = groepen[w.groep] or { url: "/workshops/", label: "Alle workshops" } %}
+{% set item = w %}{% set bovenkop = terug.label %}
+{% include "detail.njk" %}

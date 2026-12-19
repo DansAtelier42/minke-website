@@ -1,0 +1,34 @@
+{
+  "pad": "/workshops/voor-scholen-en-studenten",
+  "titel": "Voor scholen & studenten",
+  "intro": "Dans maken kan met en door iedereen.",
+  "secties": [
+    {
+      "soort": "tekst",
+      "kop": "Voor wie",
+      "html": "<p>Ben je dansdocent van een amateurgezelschap of theatermaker? Zet je een danswerkplaats op? Wil je plezier houden in het maken van een eindejaarsvoorstelling, terwijl je een vol danstrainingsprogramma binnen je school afwerkt? Of heb je meer plezier nodig? Werk je als danstherapeut in de zorg en zoek je een nieuwe manier om met je cliënten te communiceren? Dans maken kan met en door iedereen.</p>"
+    },
+    {
+      "soort": "tekst",
+      "kop": "Zoek je kern",
+      "html": "<p>Minke biedt elke docent of begeleider die met dans aan de slag wil het ‘passiepakket’ aan. Elke groep stelt andere eisen en doelen. De ene groep wil sterk op het podium staan, de andere tast vooral de eigen ruimte af. Als docent schipper je tussen groepsleden, niveauverschillen en wensen. Hoe verlies je niet uit het oog waar het jou om te doen is?</p><p>Minke laat je terugkeren naar de kern: je passie. Wat wil je maken, en hoe neem je de dansers mee naar jouw kern?</p>"
+    },
+    {
+      "soort": "quote",
+      "quotes": [
+        {
+          "tekst": "Door het volgen van de serie workshops heb ik veel nieuwe inspiratie opgedaan. Het heeft ervoor gezorgd dat ik meer creativiteit in mijn danslessen heb gebracht. Tegenwoordig daag ik de leerlingen meer uit om zelf dansbewegingen te verzinnen en laat ik me meer verrassen.",
+          "naam": "Deelnemer die werkt met verstandelijk gehandicapte kinderen"
+        },
+        {
+          "tekst": "Ik voel dat ik breder kan denken in het aanbieden van opdrachten, en dat ik spannender dingen kan kiezen.",
+          "naam": "Theatermaker"
+        }
+      ]
+    },
+    {
+      "soort": "lijst-workshops",
+      "groep": "scholen"
+    }
+  ]
+}

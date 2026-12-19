@@ -1,0 +1,392 @@
+---
+permalink: /feedback/
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Feedbackbord · Minke Elisa Brands</title>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--groen:#8dc63f;--grijs:#444444;--blauw:#0088d0;--licht:#f3f4f5;--lijn:#e2e4e7;--zacht:#5d6570}
+    *{box-sizing:border-box}
+    body{margin:0;font:15px/1.5 "Open Sans",system-ui,sans-serif;color:var(--grijs);background:var(--licht)}
+    header{background:var(--grijs);color:#fff;padding:16px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+    header h1{font:700 26px "Open Sans",sans-serif;margin:0;flex:1}
+    header a,header button{color:#fff;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:6px 12px;text-decoration:none;cursor:pointer;font:inherit}
+    main{padding:20px 24px}
+    .uitleg{max-width:900px;color:var(--zacht);margin:0 0 18px}
+    .bord{display:grid;grid-template-columns:repeat(4,minmax(240px,1fr));gap:16px;align-items:start}
+    @media (max-width:1000px){.bord{grid-template-columns:1fr}}
+    .kolom{background:#e9ebee;border-radius:12px;padding:12px}
+    .kolom h2{font:700 18px "Open Sans",sans-serif;margin:2px 4px 10px;display:flex;justify-content:space-between}
+    .kolom h2 span{font:500 13px "Open Sans",sans-serif;background:#fff;border-radius:999px;padding:2px 9px;align-self:center}
+    .kaart{background:#fff;border-radius:10px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+    .kaart .kop{display:flex;justify-content:space-between;font-size:13px;color:var(--zacht);margin-bottom:6px}
+    .kaart .tekst{white-space:pre-wrap;margin-bottom:8px}
+    .kaart .info{font-size:13px;color:var(--zacht)}
+    .kaart .info a{color:var(--blauw)}
+    .kaart img{width:100%;border-radius:6px;margin:8px 0;cursor:zoom-in;border:1px solid var(--lijn)}
+    .kaart details.scherm summary{cursor:pointer;color:var(--blauw);font-size:13px;margin-top:8px;user-select:none}
+    .bericht.vraag{border-left-color:var(--groen);background:#eef7f0}
+    .bericht{background:#f6f7f9;border-left:3px solid var(--blauw);padding:8px 10px;font-size:13px;margin-top:8px;white-space:pre-wrap;max-height:160px;overflow:auto}
+    .knoppen{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+    .knoppen a,.knoppen button{border:0;border-radius:8px;padding:7px 11px;cursor:pointer;font:500 14px "Open Sans",sans-serif;text-decoration:none}
+    .bekijk{background:var(--blauw);color:#fff}
+    .ok{background:var(--groen);color:#2b2b2b}
+    .nee{background:#fbe3df;color:#a52a14}
+    .label{display:inline-block;font-size:12px;border-radius:999px;padding:1px 8px;background:#fbe3df;color:#a52a14;margin-left:4px}
+    textarea,input:not([type=file]){width:100%;border:1px solid #c9cdd2;border-radius:8px;padding:8px;font:inherit;margin-top:6px}
+    .toegang{max-width:380px;background:#fff;border-radius:12px;padding:20px;margin:40px auto}
+    .toegang button{margin-top:10px;background:var(--groen);color:#2b2b2b;border:0;border-radius:8px;padding:9px 14px;font:500 15px "Open Sans",sans-serif;cursor:pointer}
+    .fout{color:#c0392b}
+    .leeg{color:var(--zacht);font-size:13px;margin:4px}
+    .balk{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border-radius:12px;padding:12px 16px;margin-bottom:16px}
+    .balk a{color:var(--blauw)}
+    .balk button:disabled{opacity:.45;cursor:not-allowed}
+    dialog{border:0;padding:0;max-width:95vw;max-height:95vh;background:transparent}
+    dialog img{max-width:95vw;max-height:95vh;display:block}
+    .archiveer{background:#e9ebee;color:#5d6570}
+    .bijlagen{font-size:13px;margin-top:6px}
+    .bijlagen a{color:var(--blauw);cursor:pointer;margin-right:10px}
+    .archief{margin-top:16px}
+    .archief-knop{background:#fff;border:1px solid #c9cdd2;border-radius:8px;padding:7px 12px;cursor:pointer;font:500 14px "Open Sans",sans-serif}
+    .archief .kolom{margin-top:10px}
+    .archief .kaart{opacity:.8}
+    .draait{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-right:6px;vertical-align:-1px;animation:draai .7s linear infinite}
+    @keyframes draai{to{transform:rotate(360deg)}}
+    button.bezig{cursor:wait!important;opacity:.85}
+    .kaart.bezig{opacity:.6;pointer-events:none}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Feedbackbord · Minke Elisa Brands</h1>
+  <a href="/" target="_blank" rel="noopener">Naar de testsite</a>
+  <button type="button" id="ververs">Vernieuwen</button>
+</header>
+<main id="app"><p>Laden…</p></main>
+<dialog id="groot"><img alt="Schermafbeelding"></dialog>
+<script>
+(function () {
+  const app = document.getElementById("app");
+  const opslag = {
+    get: (k) => { try { return localStorage.getItem("mb-fb-" + k) || ""; } catch { return ""; } },
+    set: (k, v) => { try { localStorage.setItem("mb-fb-" + k, v); } catch {} },
+  };
+  const KOLOMMEN = [
+    ["bezig", "Nieuw / in behandeling", ""],
+    ["testen", "Klaar om te testen", ""],
+    ["akkoord", "Akkoord, gaat mee live", ""],
+    ["afgerond", "Afgerond", ""],
+  ];
+  const schermCache = {};
+  const groot = document.getElementById("groot");
+  groot.addEventListener("click", () => groot.close());
+  document.getElementById("ververs").addEventListener("click", async (ev) => {
+    const herstel = bezig(ev.currentTarget, "Vernieuwen…");
+    await laad();
+    herstel();
+  });
+
+  function e(tag, props = {}, kinderen = []) {
+    const x = Object.assign(document.createElement(tag), props);
+    kinderen.filter(Boolean).forEach((k) => x.appendChild(typeof k === "string" ? document.createTextNode(k) : k));
+    return x;
+  }
+  const datum = (d) => new Date(d).toLocaleString("nl-NL", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+  function vraagCode(melding) {
+    const code = e("input", { type: "password", placeholder: "Toegangscode" });
+    const naam = e("input", { type: "text", placeholder: "Je naam", value: opslag.get("naam") });
+    const knop = e("button", { type: "button", textContent: "Openen" });
+    app.replaceChildren(e("div", { className: "toegang" }, [
+      e("h2", { textContent: "Feedbackbord" }),
+      e("p", { textContent: "Vul de toegangscode en je naam in. Je browser onthoudt ze." }),
+      melding ? e("p", { className: "fout", textContent: melding }) : null,
+      naam, code, knop,
+    ]));
+    knop.onclick = () => { opslag.set("code", code.value.trim()); opslag.set("naam", naam.value.trim()); laad(); };
+  }
+
+  async function laad() {
+    const code = opslag.get("code");
+    if (!code) return vraagCode();
+    try {
+      const res = await fetch("/api/tickets", { headers: { "x-feedback-code": code } });
+      const data = await res.json().catch(() => ({}));
+      if (res.status === 401) { opslag.set("code", ""); return vraagCode(data.fout); }
+      if (!res.ok) throw new Error(data.fout || `Fout ${res.status}`);
+      productie = data.productie || "";
+      toon(data.tickets || [], data.testadres);
+    } catch (err) {
+      app.replaceChildren(e("p", { className: "fout", textContent: err.message }));
+    }
+  }
+
+  let productie = "";
+
+  function toon(tickets, testadres) {
+    const bord = e("div", { className: "bord" });
+    for (const [status, titel] of KOLOMMEN) {
+      const lijst = tickets.filter((t) => t.status === status);
+      const kolom = e("section", { className: "kolom" }, [e("h2", {}, [titel, e("span", { textContent: String(lijst.length) })])]);
+      if (!lijst.length) kolom.appendChild(e("p", { className: "leeg", textContent: "Niets." }));
+      lijst.forEach((t) => kolom.appendChild(kaart(t)));
+      bord.appendChild(kolom);
+    }
+    const archief = tickets.filter((t) => t.status === "gearchiveerd");
+    const toonArchief = opslag.get("archief") === "1";
+    const archiefKnop = e("button", { type: "button", className: "archief-knop", textContent: toonArchief ? `Archief verbergen` : `Archief tonen (${archief.length})` });
+    archiefKnop.onclick = () => {
+      opslag.set("archief", toonArchief ? "" : "1");
+      toon(tickets, testadres);
+      if (!toonArchief) document.querySelector(".archief")?.scrollIntoView({ behavior: "smooth" });
+    };
+    const archiefBlok = e("div", { className: "archief" });
+    if (toonArchief) {
+      const kolom = e("section", { className: "kolom" }, [e("h2", {}, ["Gearchiveerd", e("span", { textContent: String(archief.length) })])]);
+      kolom.appendChild(e("p", { className: "leeg", textContent: "Gearchiveerde tickets en afgeronde tickets die langer dan een dag dicht zijn." }));
+      archief.forEach((t) => kolom.appendChild(kaart(t)));
+      archiefBlok.appendChild(kolom);
+    }
+    const open = tickets.filter((t) => t.status !== "afgerond" && t.status !== "gearchiveerd");
+    const akkoord = open.filter((t) => t.status === "akkoord");
+    const klaar = akkoord.length > 0 && akkoord.length === open.length;
+    const release = e("button", { type: "button", className: "ok", textContent: `Testronde afronden: alles live zetten (${akkoord.length})`, disabled: !klaar });
+    release.onclick = () => {
+      if (confirm(`Hiermee gaan alle ${akkoord.length} goedgekeurde wijziging(en) in één keer live op de echte website. Doorgaan?`)) actieRelease(release);
+    };
+    const balk = e("div", { className: "balk" }, [
+      e("div", {}, [
+        e("strong", { textContent: "Testomgeving: " }),
+        testadres ? e("a", { href: testadres, target: "_blank", textContent: testadres.replace("https://", "") }) : "nog niet beschikbaar",
+        productie ? e("span", { textContent: "\u2003" }) : null,
+        productie ? e("strong", { textContent: "Live site: " }) : null,
+        productie ? e("a", { href: productie, target: "_blank", textContent: productie.replace("https://", "") }) : null,
+      ]),
+      e("div", { className: "knoppen", style: "margin:0;align-items:center" }, [
+        release,
+        klaar || !open.length ? null : e("span", { className: "info", textContent: "Kan zodra alle openstaande tickets akkoord zijn." }),
+        archiefKnop,
+      ]),
+    ]);
+    app.replaceChildren(
+      e("p", { className: "uitleg", textContent: "Plaats opmerkingen met de knop \u201c💬 Opmerking\u201d rechtsonder op de testomgeving. Claude verwerkt ze automatisch op die testomgeving. Test daarna en klik per ticket op Akkoord of Klopt nog niet (dan gaat Claude verder). Is alles akkoord, rond dan de testronde af: dan gaat alles in één keer live. Wat je niet meer wilt zien, kun je archiveren; afgeronde tickets gaan na een dag vanzelf naar het archief." }),
+      balk,
+      bord,
+      archiefBlok
+    );
+  }
+
+  function kaart(t) {
+    const k = e("article", { className: "kaart" });
+    k.append(
+      e("div", { className: "kop" }, [
+        e("span", {}, [`#${t.nummer} · ${t.naam || "?"}`, t.afgekeurd && t.status !== "afgerond" ? e("span", { className: "label", textContent: "opnieuw" }) : null]),
+        e("span", { textContent: datum(t.aangemaakt) }),
+      ]),
+      e("div", { className: "tekst", textContent: t.opmerking }),
+      e("div", { className: "info" }, [
+        t.pagina ? e("a", { href: t.pagina, target: "_blank", textContent: t.paginatitel || t.pagina }) : null,
+        t.onderdeel ? ` · “${t.onderdeel.slice(0, 80)}”` : null,
+      ])
+    );
+    if (t.screenshot) {
+      // Schermafbeelding standaard ingeklapt; pas laden bij openklappen
+      const img = e("img", { alt: "Schermafbeelding" });
+      const scherm = e("details", { className: "scherm" }, [e("summary", { textContent: "📷 Schermafbeelding tonen" }), img]);
+      let geladen = false;
+      scherm.addEventListener("toggle", () => {
+        scherm.querySelector("summary").textContent = scherm.open ? "📷 Schermafbeelding verbergen" : "📷 Schermafbeelding tonen";
+        if (!scherm.open || geladen) return;
+        geladen = true;
+        laadScherm(t.screenshot).then((url) => { img.src = url; }).catch(() => img.replaceWith(e("p", { className: "leeg", textContent: "Schermafbeelding kon niet worden geladen." })));
+      });
+      img.onclick = () => { groot.querySelector("img").src = img.src; groot.showModal(); };
+      k.appendChild(scherm);
+    }
+    if (t.bijlagen && t.bijlagen.length) {
+      const blok = e("div", { className: "bijlagen" }, ["📎 "]);
+      t.bijlagen.forEach((b) => {
+        const a = e("a", { textContent: b.naam, title: "Downloaden" });
+        a.onclick = () => downloadBijlage(b, a);
+        blok.appendChild(a);
+      });
+      k.appendChild(blok);
+    }
+    if (t.status === "bezig" && t.bericht) {
+      const kop = t.wachtOpAntwoord ? "Claude vraagt (" : "Laatste reactie (";
+      k.appendChild(e("div", { className: "bericht" + (t.wachtOpAntwoord ? " vraag" : ""), textContent: kop + datum(t.bericht.datum) + "):\n" + t.bericht.tekst.replace(/[#*`]/g, "").trim() }));
+    }
+    if (t.wachtOpAntwoord) {
+      const veld = e("textarea", { className: "antwoord", placeholder: "Je antwoord aan Claude" });
+      const stuur = e("button", { type: "button", className: "ok", textContent: "Antwoord sturen" });
+      const kiezer = bestandsKiezer();
+      stuur.onclick = () => actie(t, "antwoorden", veld.value, stuur, kiezer);
+      k.append(veld, ...kiezer.knoppen, e("div", { className: "knoppen" }, [stuur]));
+    }
+    const knoppen = e("div", { className: "knoppen" });
+    if (t.voorbeeld) knoppen.appendChild(e("a", { className: "bekijk", href: t.voorbeeld, target: "_blank", textContent: "Bekijk op testomgeving" }));
+    if (t.status === "testen" || t.status === "akkoord") {
+      if (t.status === "testen") {
+        const ok = e("button", { type: "button", className: "ok", textContent: "Akkoord" });
+        ok.onclick = () => actie(t, "akkoord", "", ok);
+        knoppen.appendChild(ok);
+      }
+      const nee = e("button", { type: "button", className: "nee", textContent: "Klopt nog niet" });
+      nee.onclick = () => afkeuren(k, t);
+      knoppen.appendChild(nee);
+    }
+    if (t.status !== "gearchiveerd") {
+      const weg = e("button", { type: "button", className: "archiveer", textContent: "Archiveren", title: "Van het bord halen" });
+      weg.onclick = () => actie(t, "archiveren", "", weg);
+      knoppen.appendChild(weg);
+    } else if (t.handmatigGearchiveerd) {
+      const terug = e("button", { type: "button", className: "archiveer", textContent: "Terugzetten" });
+      terug.onclick = () => actie(t, "terugzetten", "", terug);
+      knoppen.appendChild(terug);
+    }
+    knoppen.appendChild(e("a", { href: t.url, target: "_blank", textContent: "GitHub", style: "background:#e9ebee;color:#444444" }));
+    k.appendChild(knoppen);
+    return k;
+  }
+
+  // Bestanden kiezen bij een reactie (zelfde regels als bij een nieuwe opmerking: max. 3 bestanden van 5 MB).
+  const BIJLAGE_EXT = ["pdf", "docx", "xlsx", "txt", "md", "csv", "png", "jpg", "jpeg", "mov", "mp4"];
+  function bestandsKiezer() {
+    const invoer = e("input", { type: "file", multiple: true, accept: BIJLAGE_EXT.map((x) => "." + x).concat(["video/quicktime", "video/mp4"]).join(",") });
+    const info = e("div", { className: "bijlagen", textContent: "Bijlage (optioneel): max. 3 bestanden van 5 MB." });
+    const controle = () => {
+      const lijst = [...invoer.files];
+      if (lijst.length > 3) return "Maximaal 3 bijlagen.";
+      for (const b of lijst) {
+        if (!BIJLAGE_EXT.includes((b.name.split(".").pop() || "").toLowerCase())) return `"${b.name}": dit bestandstype kan niet. Wel: ${BIJLAGE_EXT.join(", ")}.`;
+        if (b.size > 5 * 1024 * 1024) return `"${b.name}" is groter dan 5 MB.`;
+      }
+      return "";
+    };
+    invoer.onchange = () => { info.textContent = controle() || (invoer.files.length ? "📎 " + [...invoer.files].map((b) => b.name).join(", ") : "Bijlage (optioneel): max. 3 bestanden van 5 MB."); };
+    const lees = (b) => new Promise((ok, mis) => {
+      const r = new FileReader();
+      r.onload = () => ok({ naam: b.name, data: r.result });
+      r.onerror = () => mis(new Error(`Kon "${b.name}" niet lezen.`));
+      r.readAsDataURL(b);
+    });
+    return {
+      knoppen: [invoer, info],
+      async krijg() {
+        const probleem = controle();
+        if (probleem) throw new Error(probleem);
+        return Promise.all([...invoer.files].map(lees));
+      },
+    };
+  }
+
+  function afkeuren(k, t) {
+    if (k.querySelector("textarea")) return;
+    const veld = e("textarea", { placeholder: "Wat klopt er nog niet?" });
+    const stuur = e("button", { type: "button", className: "nee", textContent: "Terugsturen naar Claude" });
+    const kiezer = bestandsKiezer();
+    stuur.onclick = () => actie(t, "afkeuren", veld.value, stuur, kiezer);
+    k.append(veld, ...kiezer.knoppen, e("div", { className: "knoppen" }, [stuur]));
+    veld.focus();
+  }
+
+  // Knop laten zien dat er iets gebeurt; geeft een functie terug om hem te herstellen.
+  function bezig(knop, tekst) {
+    const oud = knop.textContent;
+    knop.disabled = true;
+    knop.classList.add("bezig");
+    knop.replaceChildren(e("span", { className: "draait" }), document.createTextNode(tekst));
+    const kaart = knop.closest(".kaart");
+    if (kaart) kaart.classList.add("bezig");
+    return () => {
+      knop.disabled = false;
+      knop.classList.remove("bezig");
+      knop.textContent = oud;
+      if (kaart) kaart.classList.remove("bezig");
+    };
+  }
+
+  const bezigTekst = { antwoorden: "Antwoord sturen…", akkoord: "Akkoord geven…", afkeuren: "Terugsturen…", archiveren: "Archiveren…", terugzetten: "Terugzetten…" };
+
+  async function actie(t, soort, toelichting, knop, kiezer) {
+    let naam = opslag.get("naam");
+    if (!naam) { naam = (prompt("Je naam?") || "").trim(); if (!naam) return; opslag.set("naam", naam); }
+    let bijlagen = [];
+    if (kiezer) {
+      try { bijlagen = await kiezer.krijg(); } catch (err) { alert(err.message); return; }
+    }
+    const herstel = bezig(knop, bezigTekst[soort] || "Bezig…");
+    try {
+      const res = await fetch("/api/actie", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ code: opslag.get("code"), nummer: t.nummer, actie: soort, naam, toelichting, bijlagen }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.fout || `Fout ${res.status}`);
+      if (data.melding) alert(data.melding);
+      await laad();
+    } catch (err) {
+      herstel();
+      alert(err.message);
+    }
+  }
+
+  async function actieRelease(knop) {
+    let naam = opslag.get("naam");
+    if (!naam) { naam = (prompt("Je naam?") || "").trim(); if (!naam) return; opslag.set("naam", naam); }
+    bezig(knop, "Bezig met live zetten…");
+    try {
+      const res = await fetch("/api/release", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ code: opslag.get("code"), naam }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.fout || `Fout ${res.status}`);
+      alert(data.melding || "Gelukt.");
+    } catch (err) {
+      alert(err.message);
+    }
+    laad();
+  }
+
+  async function downloadBijlage(b, a) {
+    const oud = a.textContent;
+    a.replaceChildren(e("span", { className: "draait" }), document.createTextNode(oud + " (laden…)"));
+    a.style.pointerEvents = "none";
+    try {
+      const res = await fetch("/api/bijlage?pad=" + encodeURIComponent(b.pad), { headers: { "x-feedback-code": opslag.get("code") } });
+      if (!res.ok) throw new Error("Bijlage kon niet worden opgehaald.");
+      const url = URL.createObjectURL(await res.blob());
+      const link = e("a", { href: url, download: b.naam });
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    } catch (err) {
+      alert(err.message);
+    }
+    a.textContent = oud;
+    a.style.pointerEvents = "";
+  }
+
+  async function laadScherm(pad) {
+    if (schermCache[pad]) return schermCache[pad];
+    const res = await fetch("/api/screenshot?pad=" + encodeURIComponent(pad), { headers: { "x-feedback-code": opslag.get("code") } });
+    if (!res.ok) throw new Error("schermafbeelding");
+    return (schermCache[pad] = URL.createObjectURL(await res.blob()));
+  }
+
+  laad();
+  setInterval(() => { if (!document.hidden && opslag.get("code") && !app.querySelector("textarea")) laad(); }, 60000);
+})();
+</script>
+</body>
+</html>

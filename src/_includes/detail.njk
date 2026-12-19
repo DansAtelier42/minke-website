@@ -1,0 +1,19 @@
+{# Detailpagina van een productie of workshop: item, bovenkop, terug #}
+<section class="paginakop{% if item.foto %} paginakop--foto{% endif %}">
+  {% if item.foto %}<img class="paginakop__foto" src="{{ item.foto | fotoSrc }}" alt="{{ item.foto | fotoAlt }}" fetchpriority="high">{% endif %}
+  <div class="paginakop__tekst">
+    {% if bovenkop %}<p class="bovenkop">{{ bovenkop }}</p>{% endif %}
+    <h1>{{ item.titel }}</h1>
+    {% if item.kort %}<p>{{ item.kort }}</p>{% endif %}
+  </div>
+</section>
+<section class="blok blok--smal">
+  <div class="opgemaakt">{{ item.html | safe }}</div>
+  {% for v in item.video %}<div class="video"><iframe src="{{ v.url | insluiten }}" title="Video {{ item.titel }}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>{% endfor %}
+  {% for d in item.downloads %}<p><a class="knop knop--rand" href="{{ d.url }}">{{ d.label }}</a></p>{% endfor %}
+</section>
+{% set rest = item.fotos | zonderFoto(item.foto) %}
+{% if rest.length %}
+<section class="blok"><div class="fotoraster">{% for f in rest %}<a href="{{ f | fotoSrc }}"><img src="{{ f | fotoSrc }}" alt="{{ f | fotoAlt }}" loading="lazy"></a>{% endfor %}</div></section>
+{% endif %}
+<section class="blok blok--smal"><p><a class="terug" href="{{ terug.url }}">← {{ terug.label }}</a></p></section>
