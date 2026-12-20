@@ -5,39 +5,11 @@
   "secties": [
     {
       "soort": "tekst",
-      "html": "<h3>Minke Elisa Brands</h3><p>Stichting DC 1 II High</p><h3>Bezoekadres</h3><p>Emmy van Lokhorststraat 42</p><p>3544 HM Utrecht</p><p><strong>Mobiel</strong> +31 6 28703334</p><p><strong>E-mail</strong> <a href=\"mailto:info@minkeelisabrands.nl\">info@minkeelisabrands.nl</a></p><h3>Ingeschreven</h3><p>KvK: 30187971</p><p>BTW: NL812.426.083.B.01</p>"
+      "html": "<h3>Minke Elisa Brands</h3><p>Stichting DC 1 II High</p><h3>Bezoekadres</h3><p>Emmy van Lokhorststraat 42</p><p>3544 HM Utrecht</p><p><strong>Mobiel</strong> +31 6 28703334</p><p><strong>E-mail</strong> <a href=\"mailto:minke@dc12high.nl\">minke@dc12high.nl</a></p><h3>Ingeschreven</h3><p>KvK: 30187971</p><p>BTW: NL812.426.083.B.01</p>"
     },
     {
       "soort": "contactformulier",
-      "kop": "Voor meer informatie",
-      "velden": [
-        {
-          "naam": "your-name",
-          "label": "Uw naam",
-          "type": "tekst",
-          "verplicht": true
-        },
-        {
-          "naam": "your-email",
-          "label": "Uw e-mail",
-          "type": "email",
-          "verplicht": true
-        },
-        {
-          "naam": "your-subject",
-          "label": "Onderwerp",
-          "type": "tekst",
-          "verplicht": false
-        },
-        {
-          "naam": "your-message",
-          "label": "Uw bericht",
-          "type": "tekstvak",
-          "verplicht": false
-        }
-      ],
-      "verzendknop": "Verzenden",
-      "ontvanger": "info@minkeelisabrands.nl"
+      "kop": "Voor meer informatie"
     },
     {
       "soort": "kaart",

@@ -8,17 +8,15 @@ Gewone webpagina's, zonder CMS of abonnement. Bij elke wijziging op GitHub zet C
 | Wat je wilt aanpassen | Bestand |
 |---|---|
 | Homepage | `src/_data/home.json` |
-| Teksten van een pagina (Minke Elisa Brands, Producties, Workshops, Voor scholen & studenten, Voor bedrijven, Voor particulieren, Dans Atelier 42, Agenda, Contact) | `src/_data/paginas/<pagina>.json` |
+| Teksten van een pagina (Minke Elisa Brands, Producties, Workshops (met de drie groepen), Dans Atelier 42, Contact) | `src/_data/paginas/<pagina>.json` |
 | Producties (titel, jaar, tekst, foto's, video) | `src/_data/producties.json` |
 | Workshops (groep, titel, tekst, foto's) | `src/_data/workshops.json` |
-| Agenda (per jaar) | `src/_data/agenda.json` |
 | Naam, menu, e-mailadres, social media | `src/_data/site.json` |
 | Foto's en pdf's | `src/img/` |
 | Kleuren en lettertype | `src/css/site.css` (bovenaan) |
 
 Een pagina bestaat uit **secties**. Soorten: `hero`, `tekst`, `foto-tekst`, `kaarten`, `fotos`, `video`, `uitklap`, `knoppen`,
-`contactformulier`, `kaart`, en de lijsten `lijst-producties`, `lijst-workshops` (met `groep`: `scholen`, `bedrijven` of `particulieren`)
-en `agenda`. De lijsten halen hun inhoud uit de bestanden hierboven.
+`contactformulier` (alleen een mailknop naar het adres in `site.json`), `kaart`, en de lijsten `lijst-producties`, `lijst-workshops` (met `groep`: `scholen`, `bedrijven` of `particulieren`). De lijsten halen hun inhoud uit de bestanden hierboven.
 
 Een productie of workshop krijgt vanzelf een eigen pagina: `/producties/<slug>/` en `/workshops/<slug>/`.
 Een foto is een pad (`"/img/foto.jpg"`) of `{ "src": "/img/foto.jpg", "alt": "omschrijving" }`.

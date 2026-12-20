@@ -2,7 +2,7 @@
   "naam": "Minke Elisa Brands",
   "ondertitel": "choreografie, workshops & dansles",
   "testversie": true,
-  "email": "info@minkeelisabrands.nl",
+  "email": "minke@dc12high.nl",
   "logo": "/img/LG_Minke_Small4.jpg",
   "menu": [
     {
@@ -23,25 +23,21 @@
       "sub": [
         {
           "label": "Voor scholen & studenten",
-          "url": "/workshops/voor-scholen-en-studenten/"
+          "url": "/workshops/#scholen"
         },
         {
           "label": "Voor bedrijven",
-          "url": "/workshops/voor-bedrijven/"
+          "url": "/workshops/#bedrijven"
         },
         {
           "label": "Voor particulieren",
-          "url": "/workshops/voor-particulieren/"
+          "url": "/workshops/#particulieren"
         }
       ]
     },
     {
       "label": "Dans Atelier 42",
       "url": "/dans-atelier-42/"
-    },
-    {
-      "label": "Agenda",
-      "url": "/agenda/"
     },
     {
       "label": "Contact",

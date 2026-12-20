@@ -91,19 +91,6 @@
   {% endfor %}
 </section>
 
-{% elif s.soort == "agenda" %}
-<section class="blok blok--smal agenda"{% if s.anker %} id="{{ s.anker }}"{% endif %}>
-  {% if s.kop %}<h2>{{ s.kop }}</h2>{% endif %}
-  {% if s.intro %}<p>{{ s.intro }}</p>{% endif %}
-  {% for j in agenda %}
-  <details{% if loop.first %} open{% endif %}><summary>{{ j.jaar }}</summary>
-    {% if j.items and j.items.length %}
-    <ul class="agenda__lijst">{% for a in j.items %}<li>{% if a.datum %}<span class="agenda__datum">{{ a.datum }}</span>{% endif %}<strong>{{ a.titel }}</strong>{% if a.plaats %} <span class="agenda__plaats">{{ a.plaats }}</span>{% endif %}{% if a.html %}<div class="opgemaakt">{{ a.html | safe }}</div>{% endif %}</li>{% endfor %}</ul>
-    {% else %}<div class="opgemaakt">{{ j.html | safe }}</div>{% endif %}
-  </details>
-  {% endfor %}
-</section>
-
 {% elif s.soort == "contactformulier" %}
 {# Statische site: geen formulierverwerking. Zolang er geen formulierdienst is gekozen, een mailknop. #}
 <section class="blok blok--smal contact"{% if s.anker %} id="{{ s.anker }}"{% endif %}>

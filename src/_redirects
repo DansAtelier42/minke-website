@@ -1,6 +1,6 @@
 # Oude WordPress-adressen (tot 2026) naar de nieuwe site.
-/workshops/voor-scholen /workshops/voor-scholen-en-studenten/ 301
-/workshops/voor-scholen/ /workshops/voor-scholen-en-studenten/ 301
+/workshops/voor-scholen /workshops/#scholen 301
+/workshops/voor-scholen/ /workshops/#scholen 301
 /workshops/voor-scholen/coaching /workshops/coaching/ 301
 /workshops/voor-scholen/coaching/ /workshops/coaching/ 301
 /workshops/voor-scholen/passiepakket /workshops/passiepakket/ 301
@@ -25,17 +25,25 @@
 /producties/out-of-phase-oop/ /producties/out-of-phase/ 301
 /producties/double-bill /producties/ 301
 /producties/double-bill/ /producties/ 301
-# Agenda- en nieuwsberichten
-/2011 /agenda/ 301
-/2011/ /agenda/ 301
-/2012 /agenda/ 301
-/2012/ /agenda/ 301
-/2013 /agenda/ 301
-/2013/ /agenda/ 301
-/2014 /agenda/ 301
-/2014/ /agenda/ 301
-/2015 /agenda/ 301
-/2015/ /agenda/ 301
+# Agenda (weggelaten) en nieuwsberichten
+/workshops/voor-scholen-en-studenten /workshops/#scholen 301
+/workshops/voor-scholen-en-studenten/ /workshops/#scholen 301
+/workshops/voor-bedrijven /workshops/#bedrijven 301
+/workshops/voor-bedrijven/ /workshops/#bedrijven 301
+/workshops/voor-particulieren /workshops/#particulieren 301
+/workshops/voor-particulieren/ /workshops/#particulieren 301
+/agenda /producties/ 301
+/agenda/ /producties/ 301
+/2011 /producties/ 301
+/2011/ /producties/ 301
+/2012 /producties/ 301
+/2012/ /producties/ 301
+/2013 /producties/ 301
+/2013/ /producties/ 301
+/2014 /producties/ 301
+/2014/ /producties/ 301
+/2015 /producties/ 301
+/2015/ /producties/ 301
 /agentschap / 301
 /agentschap/ / 301
 /vacature-bestuursleden / 301

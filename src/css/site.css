@@ -114,13 +114,9 @@ a.kaart:hover { box-shadow: 0 10px 28px rgba(0,0,0,.1); transform: translateY(-2
 .video { position: relative; aspect-ratio: 16 / 9; margin: 1.5rem 0; background: #000; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-/* Uitklap en agenda */
-.uitklap details, .agenda details { border-bottom: 1px solid var(--lijn); padding: .8rem 0; }
-.uitklap summary, .agenda summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; }
-.agenda__lijst { list-style: none; padding: 0; margin: 1rem 0 0; }
-.agenda__lijst li { padding: .6rem 0; border-top: 1px dashed var(--lijn); }
-.agenda__datum { display: inline-block; min-width: 7.5rem; color: var(--groen-donker); font-weight: 600; }
-.agenda__plaats { color: var(--grijs); }
+/* Uitklap */
+.uitklap details { border-bottom: 1px solid var(--lijn); padding: .8rem 0; }
+.uitklap summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; }
 
 .terug { font-weight: 600; text-decoration: none; }
 

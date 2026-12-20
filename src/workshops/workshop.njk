@@ -10,7 +10,7 @@ eleventyComputed:
   omschrijving: "{{ w.kort }}"
   ogFoto: "{{ w.foto | fotoSrc }}"
 ---
-{% set groepen = { "scholen": { url: "/workshops/voor-scholen-en-studenten/", label: "Voor scholen & studenten" }, "bedrijven": { url: "/workshops/voor-bedrijven/", label: "Voor bedrijven" }, "particulieren": { url: "/workshops/voor-particulieren/", label: "Voor particulieren" } } %}
-{% set terug = groepen[w.groep] or { url: "/workshops/", label: "Alle workshops" } %}
+{% set groepen = { "scholen": "Voor scholen & studenten", "bedrijven": "Voor bedrijven", "particulieren": "Voor particulieren" } %}
+{% set terug = { url: "/workshops/#" + w.groep if groepen[w.groep] else "/workshops/", label: groepen[w.groep] or "Alle workshops" } %}
 {% set item = w %}{% set bovenkop = terug.label %}
 {% include "detail.njk" %}
