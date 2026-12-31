@@ -51,7 +51,7 @@
     {% for p in producties | gesorteerd %}
     <a class="kaart" href="/producties/{{ p.slug }}/">
       {% if p.foto %}<img src="{{ p.foto | fotoSrc }}" alt="" loading="lazy">{% endif %}
-      <div class="kaart__tekst">{% if p.jaar %}<span class="kaart__jaar">{{ p.jaar }}</span>{% endif %}<h3>{{ p.titel }}</h3>{% if p.kort %}<p>{{ p.kort }}</p>{% endif %}</div>
+      <div class="kaart__tekst">{% if p.jaar %}<span class="kaart__jaar">{{ p.jaar }}</span>{% endif %}<h3>{{ p.titel }}</h3>{% if p.ondertitel %}<p class="ondertitel">{{ p.ondertitel }}</p>{% endif %}{% if p.kort %}<p>{{ p.kort }}</p>{% endif %}</div>
     </a>
     {% endfor %}
   </div>
@@ -108,7 +108,9 @@
 <section class="blok blok--smal kaartblok"{% if s.anker %} id="{{ s.anker }}"{% endif %}>
   {% if s.kop %}<h2>{{ s.kop }}</h2>{% endif %}
   {% if s.adres %}<p>{{ s.adres | safe }}</p>{% endif %}
-  {% if s.adres %}<p><a class="knop knop--rand" href="{% if s.lat %}https://www.openstreetmap.org/?mlat={{ s.lat }}&mlon={{ s.lng }}#map=17/{{ s.lat }}/{{ s.lng }}{% else %}https://www.openstreetmap.org/search?query={{ s.adres | striptags | urlencode }}{% endif %}" target="_blank" rel="noopener">Bekijk op de kaart</a></p>{% endif %}
+  {% if s.lat %}<iframe class="kaartblok__kaart" src="https://www.openstreetmap.org/export/embed.html?bbox={{ s.lng - 0.006 }},{{ s.lat - 0.003 }},{{ s.lng + 0.006 }},{{ s.lat + 0.003 }}&amp;layer=mapnik&amp;marker={{ s.lat }},{{ s.lng }}" title="Kaart met de locatie" loading="lazy"></iframe>
+  <p><a href="https://www.openstreetmap.org/?mlat={{ s.lat }}&amp;mlon={{ s.lng }}#map=17/{{ s.lat }}/{{ s.lng }}" target="_blank" rel="noopener">Grotere kaart</a></p>
+  {% elif s.adres %}<p><a class="knop knop--rand" href="https://www.openstreetmap.org/search?query={{ s.adres | striptags | urlencode }}" target="_blank" rel="noopener">Bekijk op de kaart</a></p>{% endif %}
 </section>
 
 {% elif s.soort == "knoppen" %}

@@ -88,6 +88,9 @@ body.lade-open { overflow: hidden; }
 .blok__kop { text-align: center; }
 .blok__intro { text-align: center; max-width: 680px; margin: 0 auto 2rem; color: var(--grijs); }
 .opgemaakt > :last-child { margin-bottom: 0; }
+.kaartblok__kaart { display: block; width: 100%; height: 320px; border: 0; margin-bottom: .75rem; }
+.kaart__tekst p.ondertitel { font-style: italic; margin-bottom: .35em; }
+.paginakop__tekst > p.ondertitel:not(.bovenkop) { font-style: italic; margin-bottom: .35em; }
 .opgemaakt h3 { margin-top: 1.5em; }
 .opgemaakt ul { padding-left: 1.2em; }
 

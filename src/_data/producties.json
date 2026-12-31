@@ -110,6 +110,7 @@
   {
     "slug": "e-motion-in-delay",
     "titel": "E-motion in delay",
+    "ondertitel": "All in one – Bach!",
     "jaar": "2011",
     "kort": "Dans, cello en video op muziek van Bach.",
     "foto": "/img/VID_Emotion.jpg",
@@ -126,6 +127,8 @@
   {
     "slug": "space-in-between",
     "titel": "Space in between",
+    "ondertitel": "All in one – Chopin!",
+    "jaar": "2011",
     "kort": "Duet op muziek van Chopin, later de basis voor de dansfilm Interference.",
     "foto": "/img/VID_Space.jpg",
     "html": "<p>Voor boekingen: neem contact op via <a href=\"mailto:minke@dc12high.nl\">minke@dc12high.nl</a>.</p><ul><li><strong>Choreografie</strong> – Minke Elisa Brands</li><li><strong>Componist</strong> – Maurits Overdulve</li><li><strong>Dans ‘Space in Between’</strong> – Paolo Fossa, Diane Gemsch</li><li><strong>Cello</strong> – Marieke van der Heyden</li><li><strong>Videokunstenaar</strong> – Maarten van der Glas</li></ul>",
@@ -152,6 +155,7 @@
   {
     "slug": "doe-maar-gek",
     "titel": "Doe maar gek",
+    "jaar": "2011",
     "kort": "Voorstelling die in 2011 langs basisscholen en een theater ging.",
     "foto": "",
     "html": "<ul><li><strong>Choreograaf</strong> – Minke Elisa Brands</li></ul>",

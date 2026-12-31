@@ -4,6 +4,7 @@
   <div class="paginakop__tekst">
     {% if bovenkop %}<p class="bovenkop">{{ bovenkop }}</p>{% endif %}
     <h1>{{ item.titel }}</h1>
+    {% if item.ondertitel %}<p class="ondertitel">{{ item.ondertitel }}</p>{% endif %}
     {% if item.kort %}<p>{{ item.kort }}</p>{% endif %}
   </div>
 </section>
