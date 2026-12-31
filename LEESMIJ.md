@@ -20,6 +20,9 @@ Een pagina bestaat uit **secties**. Soorten: `hero`, `tekst`, `foto-tekst`, `kaa
 
 Een productie of workshop krijgt vanzelf een eigen pagina: `/producties/<slug>/` en `/workshops/<slug>/`.
 Een foto is een pad (`"/img/foto.jpg"`) of `{ "src": "/img/foto.jpg", "alt": "omschrijving" }`.
+Met `"heel": true` wordt een foto in het fotoraster niet bijgesneden (handig voor een krantenknipsel).
+Extra velden voor het bijsnijden: bij een productie `"fotoStaand"`, `"tegelPositie"` en `"videobalk"`,
+bij een `foto-tekst` `"fotoStaand"` en bij de `hero` `"titelVerborgen"` (als de naam al in de foto staat).
 Video: `{ "url": "https://vimeo.com/123456" }` of een YouTube-adres.
 
 ## Bekijken op je eigen computer

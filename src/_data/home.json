@@ -6,6 +6,7 @@
       "titel": "Minke Elisa Brands",
       "tekst": "Choreografie, workshops & dansles",
       "foto": "/img/IMG_Home_002.jpg",
+      "titelVerborgen": true,
       "knoppen": [
         {
           "label": "Producties",
@@ -44,7 +45,7 @@
         {
           "titel": "Producties",
           "tekst": "Voorstellingen, dansfilm en projecten.",
-          "foto": "/img/VID_Zing2.jpg",
+          "foto": "/img/hdr_1433709399318_fotoF.jpg",
           "link": "/producties/"
         },
         {

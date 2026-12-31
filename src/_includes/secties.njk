@@ -1,10 +1,10 @@
 {# Zet de secties van een pagina om in HTML. Soorten: zie LEESMIJ.md #}
 {% for s in secties %}
 {% if s.soort == "hero" %}
-<section class="hero">
+<section class="hero{% if s.titelVerborgen %} hero--naam-in-foto{% endif %}">
   {% if s.foto %}<img class="hero__foto" src="{{ s.foto | fotoSrc }}" alt="{{ s.foto | fotoAlt }}" fetchpriority="high">{% endif %}
   <div class="hero__tekst">
-    <h1>{{ s.titel | safe }}</h1>
+    <h1{% if s.titelVerborgen %} class="alleen-schermlezer"{% endif %}>{{ s.titel | safe }}</h1>
     {% if s.tekst %}<p>{{ s.tekst | safe }}</p>{% endif %}
     {% if s.knoppen %}<div class="knoppen">{% for k in s.knoppen %}<a class="knop {% if loop.first %}knop--groen{% else %}knop--wit{% endif %}" href="{{ k.link }}">{{ k.label }}</a>{% endfor %}</div>{% endif %}
   </div>
@@ -20,7 +20,7 @@
 
 {% elif s.soort == "foto-tekst" %}
 <section class="fototekst{% if s.fotoRechts %} fototekst--foto-rechts{% endif %}"{% if s.anker %} id="{{ s.anker }}"{% endif %}>
-  {% if s.foto %}<figure class="fototekst__figuur"><img src="{{ s.foto | fotoSrc }}" alt="{{ s.foto | fotoAlt }}" loading="lazy"></figure>{% endif %}
+  {% if s.foto %}<figure class="fototekst__figuur{% if s.fotoStaand %} fototekst__figuur--staand{% endif %}"><img src="{{ s.foto | fotoSrc }}" alt="{{ s.foto | fotoAlt }}" loading="lazy"></figure>{% endif %}
   <div class="fototekst__tekst">
     {% if s.bovenkop %}<p class="bovenkop">{{ s.bovenkop }}</p>{% endif %}
     {% if s.kop %}<h2>{{ s.kop }}</h2>{% endif %}
@@ -50,7 +50,7 @@
   <div class="kaarten">
     {% for p in producties | gesorteerd %}
     <a class="kaart" href="/producties/{{ p.slug }}/">
-      {% if p.foto %}<img src="{{ p.foto | fotoSrc }}" alt="" loading="lazy">{% endif %}
+      {% if p.foto %}<img src="{{ p.foto | fotoSrc }}" alt="" loading="lazy"{% if p.videobalk %} class="videobalk"{% endif %}{% if p.tegelPositie %} style="object-position: {{ p.tegelPositie }}"{% endif %}>{% endif %}
       <div class="kaart__tekst">{% if p.jaar %}<span class="kaart__jaar">{{ p.jaar }}</span>{% endif %}<h3>{{ p.titel }}</h3>{% if p.ondertitel %}<p class="ondertitel">{{ p.ondertitel }}</p>{% endif %}{% if p.kort %}<p>{{ p.kort }}</p>{% endif %}</div>
     </a>
     {% endfor %}
